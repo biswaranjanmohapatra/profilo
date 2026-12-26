@@ -2,7 +2,7 @@
 
 The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University of Technology and Research, software engineer and frontend developer in Bhubaneswar, India. It shows two larger projects in depth, six smaller ones, coding practice, education, and nine course certificates that anyone can open and download.
 
-**Website: <https://profilo.vercel.app/>**
+**Website: <https://profilo-khaki.vercel.app/>**
 
 ![The first screen: the name in large white letters on blue, with a dark laptop floating between the lines](design/screens/hero-dark.webp)
 
@@ -84,7 +84,7 @@ No sign-in and no server are involved: all files are plain files in `public/cert
 | Résumé PDF | put the file at `public/resume/Biswa_Ranjan_Mohapatra_Resume.pdf` and set `resume.published` to `true` in `src/data/profile.js` |
 | Colours of the sections and themes | `src/styles/tones.css` |
 
-If the address of the site changes, replace `https://profilo.vercel.app/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+If the address of the site changes, replace `https://profilo-khaki.vercel.app/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
 ## Run it
 
@@ -124,7 +124,7 @@ npm install --no-save playwright axe-core && npx playwright install chromium
 Start `npm run preview` in one terminal and the test in another. To test the published site:
 
 ```bash
-BASE_URL=https://profilo.vercel.app npm run test:browser
+BASE_URL=https://profilo-khaki.vercel.app npm run test:browser
 ```
 
 ## Settings

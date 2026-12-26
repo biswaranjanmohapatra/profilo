@@ -6,7 +6,7 @@
  *   npx playwright install chromium
  *   npm run build && npm run preview                            in one terminal
  *   npm run test:browser                                        in another one
- *   BASE_URL=https://profilo.vercel.app npm run test:browser    the published site
+ *   BASE_URL=https://profilo-khaki.vercel.app npm run test:browser    the published site
  *
  * Add a word to run only the checks that have it in their name: npm run test:browser downloads
  */
