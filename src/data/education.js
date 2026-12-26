@@ -1,0 +1,31 @@
+export const education = [
+  {
+    id: 'bsc',
+    place: 'Adaspur',
+    degree: 'B.Sc. in Information Technology and Management',
+    school: 'Udayanath Autonomous College',
+    location: 'Adaspur, Odisha',
+    start: 2021,
+    end: 2024,
+    status: 'Completed',
+    note: 'I later built this department’s batch site and student portal, UNC ITM.',
+    coursework: [],
+  },
+  {
+    id: 'mca',
+    place: 'Bhubaneswar',
+    degree: 'Master of Computer Applications (MCA)',
+    school: 'Odisha University of Technology and Research (OUTR)',
+    location: 'Bhubaneswar, Odisha',
+    start: 2025,
+    end: 2027,
+    status: 'Currently pursuing',
+    coursework: [
+      'Data Structures and Algorithms',
+      'Database Management Systems',
+      'Artificial Intelligence',
+      'Object-Oriented Programming',
+      'Computer Architecture',
+    ],
+  },
+];

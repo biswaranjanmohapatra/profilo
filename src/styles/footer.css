@@ -1,0 +1,109 @@
+/* ===== footer: the title block in the corner of a drawing ================================ */
+.titleblock {
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) max(var(--gutter), env(safe-area-inset-bottom));
+}
+
+.titleblock__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.5fr 1fr 1fr;
+  border: 1.5px solid var(--fg);
+}
+
+.titleblock__grid > * {
+  padding: clamp(1.1rem, 1.7vw, 1.9rem);
+}
+
+.titleblock__grid > * + * {
+  border-left: 1.5px solid var(--rule);
+}
+
+.titleblock__mark {
+  display: grid;
+  align-items: center;
+}
+
+.titleblock__mark svg {
+  width: 100%;
+  height: auto;
+}
+
+.titleblock__who {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.titleblock__name {
+  font-size: var(--step-2);
+}
+
+.titleblock__who .muted {
+  margin-top: 0.6rem;
+}
+
+.titleblock ul a {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  font-weight: 550;
+}
+
+@media (hover: hover) {
+  .titleblock ul a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.titleblock__grid > .titleblock__top {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border: 0;
+  border-top: 1.5px solid var(--fg);
+  background: linear-gradient(var(--fg), var(--fg)) no-repeat bottom / 100% 0%;
+  font-weight: 650;
+  transition:
+    background-size 0.25s var(--ease-out-quint),
+    color 0.18s;
+}
+
+.titleblock__top svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (hover: hover) {
+  .titleblock__grid > .titleblock__top:hover {
+    background-size: 100% 100%;
+    color: var(--bg);
+  }
+}
+
+@media (max-width: 61.99rem) {
+  .titleblock__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .titleblock__mark,
+  .titleblock__who {
+    grid-column: 1 / -1;
+  }
+
+  .titleblock__grid > * + * {
+    border-top: 1.5px solid var(--rule);
+  }
+
+  .titleblock__grid > .titleblock__who,
+  .titleblock__grid > nav {
+    border-left: 0;
+  }
+
+  .titleblock ul a {
+    min-height: 2.75rem;
+  }
+}

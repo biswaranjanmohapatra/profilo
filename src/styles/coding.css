@@ -1,0 +1,496 @@
+/* ===== github ========================================================================== */
+.github {
+  --l0: #262a32;
+  --l1: #2f55d4;
+  --l2: #5d80ff;
+  --l3: #9db2ff;
+  --l4: #e6ebff;
+  padding: var(--section-y) var(--gutter);
+  overflow: clip;
+}
+
+[data-theme='light'] .github {
+  --l0: #e1e6eb;
+  --l1: #9fb3ff;
+  --l2: #6a88ff;
+  --l3: #1a3fd6;
+  --l4: #0b1f7a;
+}
+
+.github__title {
+  max-width: 16.5em;
+  font-size: clamp(2.25rem, 5.5vw, 6.75rem);
+}
+
+.github h3,
+.solved h3 {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.calendar {
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+.calendar__keys {
+  --weeks: 53;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2.5rem;
+}
+
+.calendar__week {
+  --gap: clamp(2px, 0.27vw, 6px);
+  position: relative;
+  display: grid;
+  row-gap: var(--gap);
+  width: calc(100% / var(--weeks));
+  padding-right: var(--gap);
+}
+
+.calendar i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 16%;
+  background: var(--l0);
+  box-shadow:
+    inset 0 -0.16rem 0 rgb(0 0 0 / 0.24),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.calendar i[data-l='1'] {
+  background-color: var(--l1);
+}
+
+.calendar i[data-l='2'] {
+  background-color: var(--l2);
+}
+
+.calendar i[data-l='3'] {
+  background-color: var(--l3);
+}
+
+.calendar i[data-l='4'] {
+  background-color: var(--l4);
+}
+
+@media (hover: hover) {
+  .calendar__week i:hover {
+    box-shadow: none;
+    outline: 2px solid var(--fg);
+  }
+}
+
+.calendar__month {
+  position: absolute;
+  bottom: calc(100% + 0.45rem);
+  left: 0;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+.calendar__tip {
+  position: absolute;
+  z-index: 3;
+  padding: 0.5rem 0.75rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: calc(var(--edge) * -100%) calc(-100% - 0.5rem);
+}
+
+.calendar__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.calendar__legend,
+.calendar__legend > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+}
+
+.calendar__legend > span {
+  gap: 0.4rem;
+  color: var(--fg-2);
+}
+
+.calendar__legend i {
+  width: 1.1rem;
+}
+
+.calendar summary {
+  min-height: 2rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.calendar table {
+  min-width: 17rem;
+  margin-top: 0.75rem;
+}
+
+.calendar :is(th, td) {
+  padding-block: 0.35rem;
+  border-bottom: 1.5px solid var(--rule);
+  text-align: left;
+}
+
+.calendar tbody th {
+  font-weight: 450;
+}
+
+.calendar :is(td, th:last-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.github__more {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem clamp(3rem, 7vw, 8rem);
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+/* a file listing: the row you point at is selected */
+.repos {
+  margin: 1.1rem -0.9rem 0;
+}
+
+.repos a {
+  display: grid;
+  grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr) 1.25rem;
+  gap: 0.1rem 1.5rem;
+  align-items: baseline;
+  padding: 0.85rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.repos__name {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.repos__meta {
+  grid-column: 2;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+.repos a svg {
+  grid-area: 1 / 3;
+  width: 1.25rem;
+  height: 1.25rem;
+  align-self: center;
+}
+
+@media (hover: hover) {
+  .repos a:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .repos a:hover .repos__meta {
+    color: inherit;
+  }
+}
+
+.repos a:focus-visible {
+  outline-offset: -3px;
+}
+
+.langkeys,
+.langkeys li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.langkeys {
+  margin-block: 1.25rem 1rem;
+}
+
+.langkeys li {
+  display: contents;
+}
+
+.langkeys__key {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding-bottom: 0.2rem;
+  border-radius: 0.3rem;
+  background: #f3f5f8;
+  box-shadow:
+    inset 0 -0.3rem 0 #c2c9d3,
+    0 0 0 1px rgb(18 20 26 / 0.14);
+  color: #12141a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .langkeys__key:hover {
+    padding-bottom: 0;
+    box-shadow:
+      inset 0 -0.1rem 0 #c2c9d3,
+      0 0 0 1px rgb(18 20 26 / 0.14);
+    translate: 0 0.12rem;
+  }
+}
+
+.activity {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.github__more h3:not(:first-child) {
+  margin-top: 2.5rem;
+}
+
+.github__more .btn {
+  margin-top: 2.25rem;
+}
+
+.github__status {
+  margin-top: 1rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 61.99rem) {
+  .calendar__keys {
+    --weeks: 27;
+  }
+
+  .github__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 37.49rem) {
+  .calendar__keys {
+    --weeks: 18;
+  }
+
+  .repos a {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+  }
+
+  .repos__about,
+  .repos__meta {
+    grid-column: 1;
+  }
+
+  .repos a svg {
+    grid-area: 1 / 2;
+  }
+
+  .langkeys__key {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* ===== leetcode ======================================================================== */
+.solved {
+  /* the number is as wide as the page, unless that would make it taller than the window */
+  --size: min(calc((100vw - 2 * var(--gutter)) / 1.54), 116svh);
+  padding: var(--section-y) var(--gutter);
+  overflow: clip;
+}
+
+.solved__title {
+  display: block;
+  font-size: var(--step-3);
+}
+
+.solved__number {
+  --done: 1;
+  display: block;
+  width: calc(var(--size) * 1.53);
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  font-size: var(--size);
+  line-height: 0.76;
+  letter-spacing: -0.012em;
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      #f3f5f8 calc(var(--easy) * var(--done)),
+      #9db2ff calc(var(--easy) * var(--done)) calc(var(--medium) * var(--done)),
+      #ff7a52 calc(var(--medium) * var(--done)) calc(100% * var(--done)),
+      #3a5be0 calc(100% * var(--done))
+    )
+    text;
+}
+
+/* each label sits under its own share of the number */
+.solved__split {
+  display: grid;
+  width: calc(var(--size) * 1.53);
+  margin-top: 1.1rem;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.solved__split li::before {
+  display: block;
+  height: 0.5rem;
+  margin-bottom: 0.6rem;
+  background: #f3f5f8;
+  content: '';
+}
+
+.solved__split [data-level='medium']::before {
+  background: #9db2ff;
+}
+
+.solved__split [data-level='hard']::before {
+  background: #ff7a52;
+}
+
+.solved__split li + li::before {
+  margin-left: 2px;
+}
+
+.solved__split li:last-child {
+  position: relative;
+}
+
+.solved__split li:last-child span {
+  position: absolute;
+  right: 0;
+}
+
+.solved__split strong {
+  font-weight: 800;
+}
+
+.solved__more {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3.5rem clamp(3rem, 7vw, 8rem);
+  margin-top: clamp(4rem, 8vw, 8rem);
+}
+
+.solved__more > :first-child {
+  grid-area: 1 / 2;
+}
+
+.solved__side {
+  grid-area: 1 / 1;
+}
+
+.topics {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1.4rem 1.25rem;
+}
+
+.topics > div {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.topics dt {
+  line-height: 1.2;
+}
+
+.topics dd {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-right: 2.75rem;
+  font-weight: 650;
+}
+
+.topics__bar {
+  flex: none;
+  height: 0.8rem;
+  border-radius: 0 2px 2px 0;
+  background: #f3f5f8;
+  transform-origin: left;
+}
+
+.solved__interests {
+  max-width: 24em;
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.solved__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3.5rem;
+  margin-block: 2.5rem;
+}
+
+.solved__facts dt {
+  color: var(--fg-2);
+}
+
+.solved__facts dd {
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.solved__facts .muted {
+  font-weight: 450;
+}
+
+.solved__side .btn + p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 61.99rem) {
+  .solved__more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solved__more > :first-child,
+  .solved__side {
+    grid-area: auto;
+  }
+}
+
+@media (max-width: 37.49rem) {
+  .solved__split {
+    font-size: 1.0625rem;
+  }
+
+  .topics > div {
+    grid-template-columns: 9.25rem minmax(0, 1fr);
+  }
+
+  .topics dt {
+    font-size: 1rem;
+  }
+}

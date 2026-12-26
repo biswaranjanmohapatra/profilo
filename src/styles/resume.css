@@ -1,0 +1,211 @@
+/* ===== résumé: one sheet of paper on the desk ============================================ */
+.resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(54rem, 58vw));
+  gap: 3rem clamp(2.5rem, 5vw, 7rem);
+  align-items: start;
+  padding: var(--section-y) var(--gutter);
+  overflow: clip;
+}
+
+.resume__side {
+  container-type: inline-size;
+}
+
+.resume__side h2 {
+  font-size: calc(100cqi / 3.3);
+}
+
+@media (min-width: 62rem) {
+  .resume__side {
+    position: sticky;
+    top: calc(var(--nav-h) + 3rem);
+  }
+}
+
+.resume__lead {
+  max-width: 24em;
+  margin-top: clamp(1.25rem, 2.4vw, 2.5rem);
+  font-size: var(--step-1);
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1.75rem 1.25rem;
+}
+
+.resume__side .muted {
+  max-width: 28em;
+}
+
+.sheet {
+  --bg: #fff;
+  --fg: #12141a;
+  padding: clamp(1.25rem, 3.6vw, 3.5rem);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1rem;
+  line-height: 1.45;
+  box-shadow:
+    0 1px 2px rgb(8 10 16 / 0.3),
+    0 1.4rem 2rem -0.8rem rgb(8 10 16 / 0.4),
+    0 4rem 4.5rem -2rem rgb(8 10 16 / 0.45);
+}
+
+.sheet__head h3 {
+  font-size: clamp(2.125rem, 3.9vw, 4rem);
+}
+
+.sheet__head h3 + p {
+  margin-top: 0.7rem;
+  font-weight: 650;
+}
+
+.sheet__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1rem;
+  margin-top: 0.2rem;
+}
+
+.sheet a {
+  color: #1a3fd6;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.sheet__block {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1.5px solid #12141a;
+}
+
+.sheet__block h4,
+.sheet__block h5,
+.sheet__block dt {
+  font-weight: 700;
+}
+
+.sheet__block dl > div + div {
+  margin-top: 0.35rem;
+}
+
+.sheet__block dt {
+  display: inline;
+}
+
+.sheet__block dt::after {
+  content: ': ';
+}
+
+.sheet__block dd {
+  display: inline;
+}
+
+.sheet__entry + .sheet__entry {
+  margin-top: 0.8rem;
+}
+
+.sheet__entry h5 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.sheet__entry ul {
+  margin-top: 0.2rem;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.sheet__small {
+  margin-top: 0.2rem;
+  color: #48505e;
+}
+
+@media (max-width: 61.99rem) {
+  .resume {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resume__side h2 {
+    font-size: min(calc(100cqi / 3.3), 13rem);
+  }
+}
+
+@media (max-width: 37.49rem) {
+  .resume__actions .btn {
+    width: 100%;
+  }
+
+  .sheet {
+    margin-inline: calc(var(--gutter) * -0.5);
+  }
+
+  .sheet__head h3 {
+    font-size: calc((100vw - 3.5rem) / 7);
+  }
+
+  .sheet__block {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+}
+
+/* Printing the site prints this sheet and nothing else, on one page of A4. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #root > :not(main),
+  main > :not(.resume),
+  .resume > :not(.sheet) {
+    display: none !important;
+  }
+
+  .resume {
+    display: block;
+    padding: 0;
+    background: #fff;
+    overflow: visible;
+  }
+
+  .sheet {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 9.6pt;
+    line-height: 1.38;
+    transform: none !important;
+  }
+
+  .sheet__head h3 {
+    font-size: 27pt;
+  }
+
+  .sheet__block {
+    grid-template-columns: 24mm minmax(0, 1fr);
+    gap: 5mm;
+    margin-top: 3mm;
+    padding-top: 3mm;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,151 @@
+/*
+ * Colour. One dominant blue, graphite and drafting-film white, and a small "redline" mark.
+ * A section picks its surroundings with data-tone; the navigation bar borrows the tone of
+ * whatever is underneath it, so both always read correctly.
+ */
+:root {
+  --blue: #1a3fd6;
+  --blue-lift: #9db2ff;
+  --graphite: #0e0f12;
+  --film: #edf0f2;
+
+  --ground: var(--graphite);
+  --ink: #f3f5f8;
+  --mark: #ff5a2e;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --ground: var(--film);
+  --ink: #12141a;
+  color-scheme: light;
+}
+
+[data-tone] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* sections clip what they contain, hidden labels included */
+main > [data-tone] {
+  position: relative;
+}
+
+/* graphite, or film in the light theme */
+[data-tone='ground'] {
+  --bg: #0e0f12;
+  --bg-2: #181a1f;
+  --fg: #f3f5f8;
+  --fg-2: #aab2be;
+  --rule: rgb(243 245 248 / 0.2);
+  --accent: #9db2ff;
+  --mark: #ff6a42;
+}
+
+[data-theme='light'] [data-tone='ground'] {
+  --bg: #edf0f2;
+  --bg-2: #dfe4e8;
+  --fg: #12141a;
+  --fg-2: #4b5362;
+  --rule: rgb(18 20 26 / 0.22);
+  --accent: #1a3fd6;
+  --mark: #c2360b;
+}
+
+/* one step up from the ground */
+[data-tone='raised'] {
+  --bg: #17191e;
+  --bg-2: #22252c;
+  --fg: #f3f5f8;
+  --fg-2: #aeb6c2;
+  --rule: rgb(243 245 248 / 0.2);
+  --accent: #9db2ff;
+  --mark: #ff6a42;
+}
+
+[data-theme='light'] [data-tone='raised'] {
+  --bg: #ffffff;
+  --bg-2: #edf0f2;
+  --fg: #12141a;
+  --fg-2: #4b5362;
+  --rule: rgb(18 20 26 / 0.2);
+  --accent: #1a3fd6;
+  --mark: #c2360b;
+}
+
+/* a desk with a sheet of white paper on it, so it is never white itself */
+[data-tone='desk'] {
+  --bg: #17191e;
+  --bg-2: #22252c;
+  --fg: #f3f5f8;
+  --fg-2: #aeb6c2;
+  --rule: rgb(243 245 248 / 0.2);
+  --accent: #9db2ff;
+  --mark: #ff6a42;
+}
+
+[data-theme='light'] [data-tone='desk'] {
+  --bg: #d3dae0;
+  --bg-2: #c4cdd5;
+  --fg: #12141a;
+  --fg-2: #414957;
+  --rule: rgb(18 20 26 / 0.24);
+  --accent: #1a3fd6;
+  --mark: #a82c06;
+}
+
+/* always dark: the certificate viewer */
+[data-tone='dark'] {
+  --bg: #0e0f12;
+  --bg-2: #22252c;
+  --fg: #f3f5f8;
+  --fg-2: #aab2be;
+  --rule: rgb(243 245 248 / 0.24);
+  --accent: #9db2ff;
+  --mark: #ff6a42;
+}
+
+/* the sheet: blueprint blue in both themes */
+[data-tone='blue'],
+[data-tone='hero'] {
+  --bg: #1a3fd6;
+  --bg-2: #1636bd;
+  --fg: #f3f5f8;
+  --fg-2: #d3dcff;
+  --rule: rgb(243 245 248 / 0.38);
+  --accent: #ffffff;
+  --mark: #ff7a52;
+}
+
+/* the hero turns into a whiteprint in the light theme: blue ink on film */
+[data-theme='light'] [data-tone='hero'] {
+  --bg: #edf0f2;
+  --bg-2: #dfe4e8;
+  --fg: #1a3fd6;
+  --fg-2: #2b479f;
+  --rule: rgb(26 63 214 / 0.38);
+  --accent: #1a3fd6;
+  --mark: #c2360b;
+}
+
+/* always light: certificate prints and the interview planner */
+[data-tone='film'] {
+  --bg: #e6eaed;
+  --bg-2: #f7f9fa;
+  --fg: #12141a;
+  --fg-2: #48505e;
+  --rule: rgb(18 20 26 / 0.22);
+  --accent: #1a3fd6;
+  --mark: #c2360b;
+}
+
+/* taken from the UNC ITM site itself: navy and gold */
+[data-tone='navy'] {
+  --bg: #0d1d48;
+  --bg-2: #162a5f;
+  --fg: #f4f1e8;
+  --fg-2: #b9c3dd;
+  --rule: rgb(244 241 232 / 0.24);
+  --accent: #e8b04a;
+  --mark: #e8b04a;
+}

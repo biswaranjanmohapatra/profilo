@@ -1,0 +1,14 @@
+node_modules
+dist
+.ssr
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vercel
+.vite
+coverage
+design/3d/out
+design/3d/.venv
+__pycache__

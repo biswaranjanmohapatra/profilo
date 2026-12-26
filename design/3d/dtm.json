@@ -1,0 +1,105 @@
+{
+ "view": [
+  1200,
+  960
+ ],
+ "paper": "#e6eaed",
+ "world": "#aab2bd",
+ "screens": [
+  "../../public/images/projects/daily-task-manager-dashboard.webp",
+  "../../public/images/projects/daily-task-manager-mobile-today.webp"
+ ],
+ "laptop": {
+  "scale": 2.32,
+  "pos": [
+   -0.95,
+   -2.0,
+   0.6
+  ],
+  "rot": [
+   18,
+   21,
+   0
+  ],
+  "lid": 107
+ },
+ "phone": {
+  "scale": 2.5,
+  "pos": [
+   4.0,
+   -1.35,
+   3.6
+  ],
+  "rot": [
+   87,
+   -6,
+   -20
+  ]
+ },
+ "lights": [
+  {
+   "at": [
+    -8,
+    10,
+    13
+   ],
+   "size": [
+    6,
+    5
+   ],
+   "w": 2300
+  },
+  {
+   "at": [
+    1,
+    12,
+    4
+   ],
+   "size": [
+    14,
+    6
+   ],
+   "w": 1500,
+   "c": [
+    0.95,
+    0.97,
+    1
+   ]
+  },
+  {
+   "at": [
+    11,
+    3,
+    4
+   ],
+   "size": [
+    3,
+    10
+   ],
+   "w": 1100,
+   "c": [
+    0.86,
+    0.92,
+    1
+   ]
+  },
+  {
+   "at": [
+    0,
+    -8,
+    13
+   ],
+   "size": [
+    12,
+    4
+   ],
+   "w": 500,
+   "c": [
+    0.88,
+    0.92,
+    1
+   ]
+  }
+ ],
+ "pageZ": -3.4
+}
