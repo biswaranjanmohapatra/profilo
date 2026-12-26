@@ -49,13 +49,13 @@ The blueprint gives the colour, the sheet gives the layout, the machine gives th
 
 ### The hero
 
-The laptop stands *between* the two lines of the name. "RANJAN" runs behind the display and shows through it as an outline, "MOHAPATRA" runs in front of the keyboard. Seven punctuation keys have left the keyboard: brackets, comma, semicolon, equals. The display types a Java solution of his own (valid parentheses, from his public LeetCode repository), and whenever the code needs one of those characters, that key jumps. When the page scrolls on, the keys fly home and click into place.
+The name stands on the left in three lines, the laptop on the right in a space of its own, and no part of it ever covers a letter. Seven punctuation keys have left the keyboard: brackets, comma, semicolon, equals. The display types a Java solution of his own (valid parentheses, from his public LeetCode repository), and whenever the code needs one of those characters, that key jumps. When the page scrolls on, the keys fly home and click into place.
 
 ### Colour
 
 | Role | Value | Where |
 | --- | --- | --- |
-| Blueprint blue (dominant) | `#1a3fd6` | Hero, skills, LeetCode, contact, light theme ink |
+| Blueprint blue (dominant) | `#1a3fd6` | Hero, skills, coding, contact, light theme ink |
 | Drafting film | `#edf0f2` | Light ground, certificate wall |
 | Graphite | `#0e0f12` | Dark ground |
 | Ink white | `#f3f5f8` | Text on blue and graphite |
@@ -69,7 +69,7 @@ Every section sets `data-tone`, and a tone defines its own background, text, sec
 - **Mona Sans** (variable, SIL Open Font License): the width axis at 84 % and weight 900 for display type, 100 % for text.
 - **Monaspace Krypton** (SIL Open Font License): only where a machine is speaking, such as part names, credential IDs, dates in the title block.
 - Body text 17 px on phones and up to 20 px on wide screens. Section headlines are 121 to 190 px at 1440 px wide, six to nine times the text next to them, and 52 to 108 px on a phone. The names of the two main projects are larger still.
-- The name is drawn as outlines, so every line is exactly as wide as the window at every size, in three different settings: two lines with tall letters, two lines with lower letters for low or very wide windows, three lines on phones.
+- The name is drawn as outlines, so every line is exactly as wide as the window at every size, in three different settings: always three lines, one for each part of the name.
 
 ### Layout
 
@@ -80,11 +80,10 @@ Twelve columns at 1440 px (28 px margins, 24 px gaps), eight at 768 px, four at 
 | Hero | blue | machine between two lines of type, title block below |
 | About | graphite | statement across, keycaps cropped at the right edge, fact list |
 | Skills | blue | exploded machine with leader lines, then an unfolding parts list |
-| Daily Task Manager | film | devices held on the left, story passes on the right |
+| SDE Prep OS | film | devices held on the left, story passes on the right |
 | UNC ITM | navy | mirrored, name as a switched-on lamp |
 | More projects | graphite | one large index, picture follows the row |
-| GitHub | raised | year calendar over the full width, figures around it |
-| LeetCode | blue | one giant number filled by difficulty, bars by topic |
+| Beyond the Code | blue | a circuit board: one chip per platform, wired to the chip with the total |
 | Education | graphite | a network cable runs from the first degree to the next port |
 | Certifications | film | wall of nine prints, filter row, one download bar |
 | Learning | graphite | one battery outline that holds the text and charges with the scroll |

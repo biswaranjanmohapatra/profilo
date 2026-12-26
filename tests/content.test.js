@@ -84,6 +84,17 @@ test('the pictures below a project are not the ones on its devices', () => {
   }
 });
 
+test('both case studies are complete, with planned work apart from finished work', () => {
+  for (const project of majorProjects) {
+    for (const field of ['overview', 'problem', 'users', 'solution', 'contribution']) assert.ok(project[field]?.length, `${project.name}: ${field}`);
+    for (const field of ['features', 'workflow', 'architecture', 'challenges']) assert.ok(project[field].length > 1, `${project.name}: ${field}`);
+  }
+  const { features, planned } = majorProjects[0];
+  assert.ok(features.includes('Local on-device reminders'));
+  assert.ok(!/push/i.test(features.join()));
+  assert.match(planned, /push notifications/i);
+});
+
 test('the résumé file is there and is a PDF', () => {
   assert.equal(readFileSync(pathOf(`public${resume.url}`)).subarray(0, 5).toString(), '%PDF-');
 });

@@ -22,13 +22,12 @@ Easings: `out-quint` = `cubic-bezier(0.22, 1, 0.36, 1)`, `in-out-quint` = `cubic
 
 | Section | Motion | Time and easing |
 | --- | --- | --- |
-| Hero | the two lines of the name rise from behind their own baseline | once, on load |
+| Hero | twenty letters arrive one after the other, then the words, the buttons and the laptop; see `docs/animation-specifications.md` | 2.5 s, once, on load |
 | About | the blue sheet slides open from the right, the keycaps then drift with the scroll | 0.8 s, power4.out; scrub 0.6 |
 | Skills | the machine opens while it travels up the window | scrubbed, damped |
-| Daily Task Manager | the name fills up like a finished day | scrub 0.4 |
+| SDE Prep OS | the name fills up like a finished day | scrub 0.4 |
 | UNC ITM | the name flickers on like the lamp on its sign-in page | 0.7 s, steps |
-| GitHub | the weeks of the calendar drop into place | 0.45 s each, spread over 0.6 s, back.out |
-| LeetCode | the big number fills with the solved share, topic bars grow | 0.8 s, power2.inOut; 0.6 s |
+| Beyond the Code | figures count up and rings close when a chip comes into view, traces light up between the chips, chips lean up to a few degrees towards the pointer | once; pointer |
 | Education | the cable is laid from one school to the next, years rise | scrub 0.5; 0.7 s |
 | Certifications | filtered prints glide to their new places (GSAP Flip) | 0.5 s, power3.inOut |
 | Certificate viewer | the print grows out of its place on the wall | 0.5 s, power3.out |
@@ -57,7 +56,7 @@ Camera fixed, machine at 29° / −31°. Six layers move along the machine's own
 
 ### Project scenes (`src/scenes/DeviceStage.jsx`)
 
-| Stop | Daily Task Manager | UNC ITM |
+| Stop | SDE Prep OS | UNC ITM |
 | --- | --- | --- |
 | 1 Name | devices low in the frame, dashboard on both | landing page, phone with the lamp off |
 | 2 Overview | devices rise next to the text | the same, closer |

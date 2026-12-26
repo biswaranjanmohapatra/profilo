@@ -1,10 +1,10 @@
 # Biswa Ranjan Mohapatra: portfolio
 
-The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University of Technology and Research, software engineer and frontend developer in Bhubaneswar, India. It shows two larger projects in depth, six smaller ones, coding practice, education, and nine course certificates that anyone can open and download.
+The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University of Technology and Research, software engineer and frontend developer in Bhubaneswar, India. It shows two larger projects in depth, six smaller ones, coding practice on four platforms, education, and nine course certificates that anyone can open and download.
 
 **Website: <https://profilo-khaki.vercel.app/>**
 
-![The first screen: the name in large white letters on blue, with a dark laptop floating between the lines](design/screens/hero-dark.webp)
+![The first screen: the name in large white letters on blue, and a dark laptop with loose keys beside it](design/screens/hero-dark.webp)
 
 | Light theme | Phone |
 | --- | --- |
@@ -12,17 +12,22 @@ The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University
 
 | Featured projects | Certificates |
 | --- | --- |
-| ![Daily Task Manager on a laptop and a phone](design/screens/project-daily-task-manager.webp) | ![The certificate gallery with its filters](design/screens/certificates.webp) |
+| ![SDE Prep OS on a laptop and a phone](design/screens/project-sde-prep-os.webp) | ![The certificate gallery with its filters](design/screens/certificates.webp) |
 | ![UNC ITM on a phone and a laptop](design/screens/project-unc-itm.webp) | ![The certificate viewer with details and download buttons](design/screens/certificate-viewer.webp) |
+
+| Skills | Beyond the Code |
+| --- | --- |
+| ![The laptop taken apart, each layer named after a group of skills](design/screens/skills.webp) | [Picture of the whole coding section](design/screens/coding.webp) |
 
 ## What is on the site
 
-- Fourteen parts from the hero to the footer, each with its own layout.
-- Two case studies with real screenshots of the running apps, their architecture, and what is not built yet.
-- GitHub figures from the public API. If GitHub does not answer, the saved figures stay and the page says so.
+- Thirteen parts from the hero to the footer, each with its own layout.
+- A name that arrives letter by letter, about two seconds long, beside a laptop that never covers it.
+- Two case studies, **SDE Prep OS — Daily Task Manager** and **UNC ITM**, with real screenshots, workflow, architecture, technical challenges, my contribution, and what is not built yet.
+- "Beyond the Code": LeetCode, Codeforces, CodeChef and GitHub on one board. Every figure has a date, and none is invented when a platform does not answer.
 - Nine certificates with filters, a full viewer, single downloads and one ZIP.
 - A dark and a light theme. Dark is the default, and the site remembers a visitor's choice.
-- A résumé page that prints as one sheet of A4.
+- A résumé to read on the page, open or download as a PDF, or print as one sheet of A4.
 - A contact form with clear error messages.
 
 ## The 3D scenes
@@ -38,6 +43,18 @@ The idea behind the design is a machine, opened up and drawn as a set of technic
 Every scene starts as a finished picture. The live version replaces it only when the page is idle and the device can handle it. It stays a picture with reduced motion, data saver, little memory, few processor cores or no WebGL, and nothing on the page depends on 3D. For a comparison, add `?render=still` or `?render=3d` to the address.
 
 The models were built in code, see [design/3d](design/3d/README.md).
+
+## Beyond the Code: where the figures come from
+
+| Platform | Source | Refreshed |
+| --- | --- | --- |
+| Codeforces | official API, through `api/coding.js` | at most every six hours |
+| GitHub | official API, through `api/coding.js` | at most every six hours |
+| GitHub calendar | `npm run sync:github` | when the command is run |
+| LeetCode | typed in from the public profile, because LeetCode has no public API and forbids scraping | by hand |
+| CodeChef | typed in from the public profile, for the same reason | by hand |
+
+All of it starts in `src/data/codingProfiles.js`. If an API does not answer, the figures from that file stay, with their own date. More in [docs/coding-platform-integrations.md](docs/coding-platform-integrations.md).
 
 ## Certificates
 
@@ -80,8 +97,9 @@ No sign-in and no server are involved: all files are plain files in `public/cert
 | Education and current learning | `src/data/education.js` |
 | Certificates | `src/data/certificates.js` |
 | GitHub figures and calendar | run `npm run sync:github` |
-| LeetCode figures | `src/data/leetcode.js`, by hand, because LeetCode has no public API |
-| Résumé PDF | put the file at `public/resume/Biswa_Ranjan_Mohapatra_Resume.pdf` and set `resume.published` to `true` in `src/data/profile.js` |
+| LeetCode and CodeChef figures | `src/data/codingProfiles.js`; change `checkedOn` too |
+| Coding usernames and links | `src/data/codingProfiles.js` |
+| Résumé | the texts come from the files above; then `npm run build && npm run resume && npm run build` makes the PDF from the page |
 | Colours of the sections and themes | `src/styles/tones.css` |
 
 If the address of the site changes, replace `https://profilo-khaki.vercel.app/` in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
@@ -112,10 +130,11 @@ npm run dev
 | `npm run build` | builds the finished site into `dist`, with all text already in the HTML |
 | `npm run preview` | serves `dist` at <http://localhost:4173> |
 | `npm run lint` | checks the code |
+| `npm run resume` | makes the résumé PDF from the built page |
 | `npm test` | checks data, certificates, ZIP, form rules and the build |
 | `npm run test:browser` | clicks through the whole site in a real browser |
 
-The browser test covers six window sizes, both themes, every preview and download, the form, printing, reduced motion, missing WebGL, missing JavaScript and accessibility. Its tools are installed only when needed:
+The browser test covers nine window sizes, both themes, the order of the letters, names that must not be covered, failing coding APIs, every preview and download, the form, printing, reduced motion, missing WebGL, missing JavaScript and accessibility. Its tools are installed only when needed:
 
 ```bash
 npm install --no-save playwright axe-core && npx playwright install chromium
@@ -129,17 +148,20 @@ BASE_URL=https://profilo-khaki.vercel.app npm run test:browser
 
 ## Settings
 
-The site needs no settings. One is optional:
+The site needs no settings. Two are optional:
 
 | Variable | Effect |
 | --- | --- |
 | `VITE_CONTACT_ENDPOINT` | The contact form sends messages to this address, for example a free form service. Without it, the form opens the visitor's own email app with the message filled in, and says so. |
+| `GITHUB_TOKEN` | Raises GitHub's hourly limit for `api/coding.js`. A token without any permission is enough. It is read on the server only and never reaches the browser. |
 
 Copy `.env.example` to `.env` to set it locally, or add it in the Vercel project. Everything that starts with `VITE_` is visible in the browser, so never put a secret there.
 
 ## Publish it
 
 The Vercel project is connected to this repository, so every push to `main` is published. For a new project, import the repository at [vercel.com/new](https://vercel.com/new). The settings are in `vercel.json`: framework Vite, build command `npm run build`, output folder `dist`.
+
+Every other branch gets a preview deployment, so a change can be tested before it is merged into `main`. If something goes wrong, open the last good deployment in Vercel and choose **Instant Rollback**.
 
 ## Built with
 
@@ -153,6 +175,8 @@ The Vercel project is connected to this repository, so every push to `main` is p
 ## Structure
 
 ```text
+api/                 one server function for the Codeforces and GitHub figures
+docs/                audit, feedback, animation, integrations, Figma, test results
 design/              design decisions, motion specification, references, 3D sources, screenshots
 public/
   certificates/      original PDFs, previews, ZIP
@@ -188,6 +212,6 @@ tests/               fast tests, tests/browser for the browser test
 
 **Biswa Ranjan Mohapatra**, open to software engineering jobs, frontend roles, internships and collaborations.
 
-[GitHub](https://github.com/biswaranjanmohapatra) · [LinkedIn](https://www.linkedin.com/in/biswa-ranjan-mohapatra-726417382/) · [LeetCode](https://leetcode.com/u/biswa_ranjan_mohapatra_10/) · [biswaranjanmohapatra371@gmail.com](mailto:biswaranjanmohapatra371@gmail.com)
+[GitHub](https://github.com/biswaranjanmohapatra) · [LinkedIn](https://www.linkedin.com/in/biswa-ranjan-mohapatra-726417382/) · [LeetCode](https://leetcode.com/u/biswa_ranjan_mohapatra_10/) · [Codeforces](https://codeforces.com/profile/Biswa_Ranjan) · [CodeChef](https://www.codechef.com/users/biswa_ranjan_7) · [biswaranjanmohapatra371@gmail.com](mailto:biswaranjanmohapatra371@gmail.com)
 
 The code is here to read and learn from. The certificates, the résumé, the texts and the name belong to Biswa Ranjan Mohapatra. Fonts keep their own licences, see `public/fonts`.

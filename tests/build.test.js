@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { certificateArchive, certificates } from '../src/data/certificates.js';
 import { navigation } from '../src/data/profile.js';
+import { skillGroups } from '../src/data/skills.js';
 import { pathOf } from './helpers.js';
 
 /* Reads the finished page, so run `npm run build` first. Without a build these checks are skipped. */
@@ -21,6 +22,18 @@ test('the page is complete before any script runs', { skip }, () => {
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
   for (const { id } of navigation) assert.ok(ids.has(id), `no section with the id ${id}`);
   for (const { title } of certificates) assert.ok(decode(html).includes(title), title);
+});
+
+test('every skill has an icon in its own cell', { skip }, () => {
+  const cells = [...html.matchAll(/<span class="part__icon">(.*?)<\/span>/gs)];
+  assert.equal(cells.length, skillGroups.flatMap((group) => group.skills).length);
+  for (const [, cell] of cells) assert.match(cell, /<svg/);
+});
+
+test('the first screen offers the résumé once', { skip }, () => {
+  const top = html.slice(html.indexOf('<body'), html.indexOf('id="about"'));
+  assert.equal([...top.matchAll(/<a\b[^>]*class="btn[^>]*>\s*Resume/g)].length, 1);
+  assert.doesNotMatch(top.slice(top.indexOf('class="hero')), /Resume/);
 });
 
 test('headings never skip a level', { skip }, () => {
