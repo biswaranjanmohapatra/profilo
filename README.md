@@ -68,8 +68,8 @@ No sign-in and no server are involved: all files are plain files in `public/cert
 
 ### Add a new certificate
 
-1. **Add the original PDF** as `public/certificates/pdf/<slug>.pdf`. The slug is a short name in lower case, for example `python-essentials-2`. Check first that the PDF contains nothing private.
-2. **Add an entry** to the list in `src/data/certificates.js`. Copy an existing one and change the slug, title, category, date, credential ID and download name. Leave `verificationUrl` as `null` unless the issuer has a public page for it.
+1. **Add the original PDF** to `public/certificates/pdf`, under the name visitors should get, for example `Biswa_Ranjan_Mohapatra_Python_Essentials_2.pdf`. Check first that the PDF contains nothing private.
+2. **Add an entry** to the list in `src/data/certificates.js`. Copy an existing one and change the slug (a short name in lower case, such as `python-essentials-2`), title, category, date, credential ID and download name, which is the file name of the PDF. Leave `verificationUrl` as `null` unless the issuer has a public page for it.
 3. **Make the pictures and the ZIP:**
 
    ```bash

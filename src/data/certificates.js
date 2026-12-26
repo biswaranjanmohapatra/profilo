@@ -2,7 +2,8 @@
  * Every certificate on the site comes from this list. Titles, dates and IDs are copied
  * from the original PDFs. To add one, see "Add a new certificate" in README.md.
  *
- * `slug` names the files: public/certificates/pdf/<slug>.pdf and previews/<slug>.webp
+ * `downloadFilename` is the name of the PDF in public/certificates/pdf. Vercel sends that name along,
+ * and browsers prefer it to the one on the link. `slug` names the pictures: previews/<slug>.webp
  * `verificationUrl` is only set where the issuer's own page confirms the credential.
  */
 
@@ -110,7 +111,7 @@ export const certificates = entries.map((entry) => ({
   recipient: RECIPIENT,
   thumbnail: `/certificates/previews/${entry.slug}-thumb.webp`,
   preview: `/certificates/previews/${entry.slug}.webp`,
-  pdfUrl: `/certificates/pdf/${entry.slug}.pdf`,
+  pdfUrl: `/certificates/pdf/${entry.downloadFilename}`,
   ...entry,
 }));
 

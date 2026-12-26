@@ -31,6 +31,7 @@ for (const certificate of certificates) {
     assert.ok(CERTIFICATE_CATEGORIES.includes(certificate.category), `unknown category ${certificate.category}`);
     assert.match(certificate.credentialId, /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/);
     assert.ok(!Number.isNaN(Date.parse(certificate.completionDate)), 'the date is not a date');
+    assert.equal(certificate.pdfUrl.split('/').at(-1), certificate.downloadFilename, 'servers send the file name along, so both have to be the same');
     assert.match(certificate.downloadFilename, /^Biswa_Ranjan_Mohapatra_\w+\.pdf$/);
     if (certificate.verificationUrl) assert.match(certificate.verificationUrl, /^https:\/\/www\.credly\.com\/badges\/[0-9a-f-]{36}$/);
 

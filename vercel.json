@@ -3,6 +3,17 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/certificates/pdf/cybersecurity-essentials.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_Cybersecurity_Essentials.pdf", "permanent": true },
+    { "source": "/certificates/pdf/ccna-switching-routing-wireless.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_CCNA_Switching_Routing_Wireless_Essentials.pdf", "permanent": true },
+    { "source": "/certificates/pdf/ccna-enterprise-networking.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_CCNA_Enterprise_Networking_Security_Automation.pdf", "permanent": true },
+    { "source": "/certificates/pdf/ccna-introduction-to-networks.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_CCNA_Introduction_to_Networks.pdf", "permanent": true },
+    { "source": "/certificates/pdf/introduction-to-modern-ai.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_Introduction_to_Modern_AI.pdf", "permanent": true },
+    { "source": "/certificates/pdf/introduction-to-data-science.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_Introduction_to_Data_Science.pdf", "permanent": true },
+    { "source": "/certificates/pdf/python-essentials-2.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_Python_Essentials_2.pdf", "permanent": true },
+    { "source": "/certificates/pdf/apply-ai-customer-reviews.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_Apply_AI_Analyze_Customer_Reviews.pdf", "permanent": true },
+    { "source": "/certificates/pdf/python-essentials-1.pdf", "destination": "/certificates/pdf/Biswa_Ranjan_Mohapatra_Python_Essentials_1.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

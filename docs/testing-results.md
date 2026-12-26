@@ -42,6 +42,10 @@
 
 Interaction to Next Paint needs real visitors, so Lighthouse does not report it. It was not measured.
 
+## Found on the live site
+
+The first run against the published site failed for all nine PDF downloads: Vercel sends each PDF with its own file name, and browsers prefer that name to the one on the link, so visitors got `cybersecurity-essentials.pdf`. The PDFs now carry the readable names themselves, the old addresses lead to the new ones, and a test keeps both names the same. The contents are unchanged.
+
 ## Not tested
 
 - Real phones, Safari and Firefox.

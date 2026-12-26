@@ -354,14 +354,15 @@ for (const [device, options] of [['desktop', DESKTOP], ['phone', PHONE]]) {
 }
 
 check('downloads: the server sends PDFs and a ZIP, not the page', async (browser) => {
-  const { context } = await open(browser, DESKTOP);
+  const { page } = await open(browser, DESKTOP);
+  const ask = (url) => page.evaluate(async (u) => fetch(u, { method: 'HEAD' }).then((r) => ({ status: r.status, type: r.headers.get('content-type') })), url);
   for (const { pdfUrl } of certificates) {
-    const response = await context.request.get(BASE + pdfUrl);
-    assert.equal(response.status(), 200, pdfUrl);
-    assert.match(response.headers()['content-type'], /^application\/pdf/, pdfUrl);
+    const { status, type } = await ask(pdfUrl);
+    assert.equal(status, 200, pdfUrl);
+    assert.match(type, /^application\/pdf/, pdfUrl);
   }
-  assert.match((await context.request.get(BASE + certificateArchive.url)).headers()['content-type'], /zip/);
-  assert.equal((await context.request.get(`${BASE}/certificates/pdf/not-there.pdf`)).status(), 404);
+  assert.match((await ask(certificateArchive.url)).type, /zip/);
+  assert.equal((await ask('/certificates/pdf/not-there.pdf')).status, 404);
 });
 
 check('copying: nine certificate IDs and the email address', async (browser) => {
