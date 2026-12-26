@@ -2,12 +2,14 @@ import { lazy, Suspense, useRef, useState } from 'react';
 import { ArrowDown, Pause, Play } from 'lucide-react';
 import BrandIcon from '../components/BrandIcon.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
+import KeyBelt from '../components/KeyBelt.jsx';
 import { NameTitle } from '../components/Lettering.jsx';
 import Roles from '../components/Roles.jsx';
 import { profile, socials } from '../data/profile.js';
 import { useInView } from '../hooks/useInView.js';
 import { useLive3D } from '../hooks/useLive3D.js';
 import { useReducedMotion } from '../hooks/useMediaQuery.js';
+import { usePointerDepth } from '../hooks/usePointerDepth.js';
 
 const Workstation = lazy(() => import('../scenes/Workstation.jsx'));
 
@@ -21,14 +23,23 @@ export default function Hero() {
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const running = visible && !paused && !calm;
+  usePointerDepth(root, running);
 
   return (
-    <section ref={root} id="home" className="hero" data-tone="hero" data-nav="home" data-live={ready || undefined} aria-label="Introduction">
+    <section ref={root} id="home" className="hero" data-tone="hero" data-nav="home" data-live={ready || undefined} data-paused={paused || undefined} data-away={!visible || undefined} aria-label="Introduction">
       <div className="hero__sheet">
-        <div className="hero__name">
-          <p className="hero__hello">{profile.greeting}</p>
-          <NameTitle />
-        </div>
+        <p className="hero__hello">{profile.greeting}</p>
+        <NameTitle>
+          {/* the surname is selected, as in a design tool, and its maker is still at work */}
+          <span className="frame">
+            <span className="frame__cursor">
+              <svg viewBox="0 0 20 22" width="20" height="22" focusable="false">
+                <path d="M1 1l17.5 9-7.6 2.1L7 20z" />
+              </svg>
+              <span className="frame__tag">{profile.name.split(' ')[0]}</span>
+            </span>
+          </span>
+        </NameTitle>
 
         <div className="hero__copy">
           <p className="hero__intro">{profile.intro}</p>
@@ -86,6 +97,7 @@ export default function Hero() {
           </a>
         </div>
       </div>
+      <KeyBelt moving={!calm} />
     </section>
   );
 }

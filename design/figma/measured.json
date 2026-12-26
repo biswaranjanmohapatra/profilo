@@ -4,91 +4,91 @@
    "id": "home",
    "tone": "hero",
    "top": 0,
-   "height": 1132,
+   "height": 1157,
    "headline": null
   },
   {
    "id": "about",
    "tone": "ground",
-   "top": 1132,
-   "height": 2314,
-   "headline": 32
+   "top": 1157,
+   "height": 2262,
+   "headline": 28
   },
   {
    "id": "skills",
    "tone": "blue",
-   "top": 3446,
-   "height": 1756,
-   "headline": 52
+   "top": 3419,
+   "height": 1749,
+   "headline": 44
   },
   {
    "id": "projects",
    "tone": "film",
-   "top": 5202,
-   "height": 4813,
-   "headline": 110
+   "top": 5168,
+   "height": 4770,
+   "headline": 87
   },
   {
    "id": "unc-itm",
    "tone": "navy",
-   "top": 10014,
-   "height": 4824,
-   "headline": 205
+   "top": 9938,
+   "height": 4725,
+   "headline": 149
   },
   {
    "id": "more-projects",
    "tone": "ground",
-   "top": 14839,
-   "height": 1551,
-   "headline": 52
+   "top": 14663,
+   "height": 1544,
+   "headline": 44
   },
   {
    "id": "coding",
    "tone": "blue",
-   "top": 16390,
-   "height": 6452,
-   "headline": 52
+   "top": 16207,
+   "height": 6373,
+   "headline": 44
   },
   {
    "id": "education",
    "tone": "ground",
-   "top": 22842,
-   "height": 1439,
-   "headline": 52
+   "top": 22581,
+   "height": 1398,
+   "headline": 40
   },
   {
    "id": "certifications",
    "tone": "film",
-   "top": 24281,
-   "height": 6473,
-   "headline": 62
+   "top": 23979,
+   "height": 6453,
+   "headline": 51
   },
   {
    "id": "learning",
    "tone": "ground",
-   "top": 30754,
-   "height": 913,
-   "headline": 57
+   "top": 30432,
+   "height": 892,
+   "headline": 46
   },
   {
    "id": "resume",
    "tone": "desk",
-   "top": 31666,
-   "height": 2956,
-   "headline": 104
+   "top": 31324,
+   "height": 2927,
+   "headline": 72
   },
   {
    "id": "contact",
    "tone": "blue",
-   "top": 34622,
-   "height": 1691,
-   "headline": 80
+   "top": 34251,
+   "height": 1635,
+   "headline": 60
   },
   {
    "id": "footer",
    "tone": "ground",
-   "top": 36313,
-   "height": 554,
+   "top": 35885,
+   "height": 555,
    "headline": null
   }
  ],
@@ -97,90 +97,90 @@
    "id": "home",
    "tone": "hero",
    "top": 0,
-   "height": 1024,
+   "height": 1023,
    "headline": null
   },
   {
    "id": "about",
    "tone": "ground",
-   "top": 1024,
-   "height": 2153,
-   "headline": 32
+   "top": 1023,
+   "height": 2140,
+   "headline": 28
   },
   {
    "id": "skills",
    "tone": "blue",
-   "top": 3177,
-   "height": 3281,
-   "headline": 72
+   "top": 3163,
+   "height": 3257,
+   "headline": 46
   },
   {
    "id": "projects",
    "tone": "film",
-   "top": 6457,
-   "height": 4828,
-   "headline": 150
+   "top": 6420,
+   "height": 4781,
+   "headline": 102
   },
   {
    "id": "unc-itm",
    "tone": "navy",
-   "top": 11285,
-   "height": 4318,
-   "headline": 218
+   "top": 11202,
+   "height": 4250,
+   "headline": 142
   },
   {
    "id": "more-projects",
    "tone": "ground",
-   "top": 15603,
-   "height": 1856,
-   "headline": 72
+   "top": 15451,
+   "height": 1832,
+   "headline": 46
   },
   {
    "id": "coding",
    "tone": "blue",
-   "top": 17459,
-   "height": 5602,
-   "headline": 81
+   "top": 17284,
+   "height": 5554,
+   "headline": 53
   },
   {
    "id": "education",
    "tone": "ground",
-   "top": 23061,
-   "height": 1472,
-   "headline": 52
+   "top": 22837,
+   "height": 1422,
+   "headline": 40
   },
   {
    "id": "certifications",
    "tone": "film",
-   "top": 24533,
-   "height": 4113,
-   "headline": 64
+   "top": 24260,
+   "height": 4096,
+   "headline": 46
   },
   {
    "id": "learning",
    "tone": "ground",
-   "top": 28646,
-   "height": 918,
-   "headline": 122
+   "top": 28356,
+   "height": 684,
+   "headline": 90
   },
   {
    "id": "resume",
    "tone": "desk",
-   "top": 29564,
-   "height": 2051,
-   "headline": 208
+   "top": 29041,
+   "height": 1979,
+   "headline": 128
   },
   {
    "id": "contact",
    "tone": "blue",
-   "top": 31615,
-   "height": 1631,
-   "headline": 131
+   "top": 31020,
+   "height": 1569,
+   "headline": 108
   },
   {
    "id": "footer",
    "tone": "ground",
-   "top": 33246,
+   "top": 32589,
    "height": 810,
    "headline": null
   }
@@ -190,90 +190,90 @@
    "id": "home",
    "tone": "hero",
    "top": 0,
-   "height": 900,
+   "height": 899,
    "headline": null
   },
   {
    "id": "about",
    "tone": "ground",
-   "top": 900,
-   "height": 1715,
-   "headline": 54
+   "top": 899,
+   "height": 1617,
+   "headline": 42
   },
   {
    "id": "skills",
    "tone": "blue",
-   "top": 2615,
-   "height": 2432,
-   "headline": 135
+   "top": 2516,
+   "height": 2403,
+   "headline": 86
   },
   {
    "id": "projects",
    "tone": "film",
-   "top": 5047,
+   "top": 4920,
    "height": 6493,
-   "headline": 243
+   "headline": 171
   },
   {
    "id": "unc-itm",
    "tone": "navy",
-   "top": 11541,
+   "top": 11413,
    "height": 5749,
-   "headline": 360
+   "headline": 234
   },
   {
    "id": "more-projects",
    "tone": "ground",
-   "top": 17290,
-   "height": 1267,
-   "headline": 135
+   "top": 17162,
+   "height": 1223,
+   "headline": 86
   },
   {
    "id": "coding",
    "tone": "blue",
-   "top": 18556,
-   "height": 3517,
-   "headline": 136
+   "top": 18385,
+   "height": 3423,
+   "headline": 89
   },
   {
    "id": "education",
    "tone": "ground",
-   "top": 22073,
-   "height": 1244,
-   "headline": 85
+   "top": 21808,
+   "height": 1184,
+   "headline": 63
   },
   {
    "id": "certifications",
    "tone": "film",
-   "top": 23318,
-   "height": 3225,
-   "headline": 121
+   "top": 22992,
+   "height": 3193,
+   "headline": 86
   },
   {
    "id": "learning",
    "tone": "ground",
-   "top": 26542,
-   "height": 1236,
-   "headline": 150
+   "top": 26185,
+   "height": 820,
+   "headline": 98
   },
   {
    "id": "resume",
    "tone": "desk",
-   "top": 27778,
+   "top": 27005,
    "height": 1798,
-   "headline": 138
+   "headline": 95
   },
   {
    "id": "contact",
    "tone": "blue",
-   "top": 29576,
-   "height": 1172,
-   "headline": 153
+   "top": 28803,
+   "height": 1096,
+   "headline": 111
   },
   {
    "id": "footer",
    "tone": "ground",
-   "top": 30747,
+   "top": 29899,
    "height": 481,
    "headline": null
   }

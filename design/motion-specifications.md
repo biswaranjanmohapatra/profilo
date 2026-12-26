@@ -35,6 +35,8 @@ Easings: `out-quint` = `cubic-bezier(0.22, 1, 0.36, 1)`, `in-out-quint` = `cubic
 | Résumé | the sheet is put down on the desk and straightens by 2.4° | 0.8 s, power3.out |
 | Contact | the words of the headline click together | scrub 0.4 |
 
+Headings below the first screen also swing up from −55° as they are reached, 0.9 s, once (`src/hooks/usePageMotion.js`).
+
 ## 3D scenes
 
 All scenes use a 26° lens. One unit is 100 px of the design frame and the page is the plane z = 0, so pictures and live scenes line up exactly.
@@ -46,7 +48,7 @@ All scenes use a 26° lens. One unit is 100 px of the design frame and the page 
 | 0 s | The path-traced still is there. Text, name and buttons never wait for 3D. |
 | idle | On capable devices the live scene is compiled off-screen and swapped in: canvas fades in over 0.35 s, still goes. |
 | 0.7 s on | The editor types the solution, 50 to 100 ms per key, and starts again 7 s after the last one. The matching key on the keyboard goes down 0.03 units. If it is one of the seven loose keys, that key jumps. |
-| pointer | The machine leans up to 3.6°, loose keys dodge the pointer and spring back. |
+| pointer | The machine floats, swings by up to 2.6° and leans up to 5° with the pointer, loose keys dodge the pointer and spring back. |
 | keyboard | Typing on a real keyboard presses the same key on the machine. |
 | scroll 16 to 73 % of the hero | The loose keys fly home one after another, 4.5 % apart. The machine turns away by 9°, −12° and −3°. |
 

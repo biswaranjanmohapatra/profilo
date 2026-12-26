@@ -230,6 +230,40 @@ check('name: the laptop never covers a letter, at any size', async (browser) => 
   }
 });
 
+check('motion: the belt runs, the pause button stops everything on the first screen', async (browser) => {
+  const { page } = await open(browser, { ...DESKTOP, motion: 'no-preference' });
+  const place = () => page.locator('.belt__track').evaluate((e) => e.getBoundingClientRect().left);
+  const [first] = [await place(), await page.waitForTimeout(400)];
+  assert.notEqual(await place(), first, 'the belt stands still');
+  await page.mouse.move(400, 300);
+  await page.getByRole('button', { name: 'Pause animation' }).click();
+  await page.waitForTimeout(700);
+  const loops = await page.evaluate(() => document.querySelector('#home').getAnimations({ subtree: true }).filter((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity).map((a) => a.animationName));
+  assert.deepEqual(loops, []);
+  const still = await place();
+  await page.waitForTimeout(300);
+  assert.equal(await place(), still);
+});
+
+check('motion: the depth of the letters turns with the pointer', async (browser) => {
+  const { page } = await open(browser, { ...DESKTOP, motion: 'no-preference' });
+  const shift = () => page.locator('.name__side use').first().evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).e);
+  const rest = await shift();
+  await page.mouse.move(1400, 850);
+  await page.waitForTimeout(1200);
+  assert.ok(rest > 0 && (await shift()) < 0, 'the depth stays where it was');
+});
+
+check('motion: every heading is there once it has been reached', async (browser) => {
+  const { page } = await open(browser, { ...DESKTOP, motion: 'no-preference' });
+  const headings = page.locator('main h2');
+  for (let i = 0; i < (await headings.count()); i += 1) {
+    await headings.nth(i).evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await page.waitForTimeout(1100);
+    assert.ok(await headings.nth(i).evaluate((e) => Number(getComputedStyle(e).opacity) > 0.95), await headings.nth(i).innerText());
+  }
+});
+
 check('projects: the devices never cover the name of a project', async (browser) => {
   const { page } = await open(browser, DESKTOP);
   for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 657], [1280, 720], [1024, 768], [768, 1024], [430, 932], [390, 844], [360, 740]]) {

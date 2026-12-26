@@ -4,7 +4,7 @@ The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University
 
 **Website: <https://profilo-khaki.vercel.app/>**
 
-![The first screen: the name in large white letters on blue, and a dark laptop with loose keys beside it](design/screens/hero-dark.webp)
+![The first screen: the name in white 3D letters on blue, the surname in a selection frame, a dark laptop beside it and a row of keycaps with logos below](design/screens/hero-dark.webp)
 
 | Light theme | Phone |
 | --- | --- |
@@ -22,7 +22,8 @@ The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University
 ## What is on the site
 
 - Thirteen parts from the hero to the footer, each with its own layout.
-- A name that arrives letter by letter, about two seconds long, beside a laptop that never covers it.
+- A name that arrives letter by letter, about two seconds long, beside a floating laptop that never covers it. The letters are solid blocks whose depth follows the pointer.
+- A moving belt of keycaps with the tools from the skills section. The pause button in the first screen stops all of it.
 - Two case studies, **SDE Prep OS — Daily Task Manager** and **UNC ITM**, with real screenshots, workflow, architecture, technical challenges, my contribution, and what is not built yet.
 - "Beyond the Code": LeetCode, Codeforces, CodeChef and GitHub on one board. Every figure has a date, and none is invented when a platform does not answer.
 - Nine certificates with filters, a full viewer, single downloads and one ZIP.

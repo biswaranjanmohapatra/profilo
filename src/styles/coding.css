@@ -497,7 +497,7 @@
 .core__number {
   display: block;
   color: #1a3fd6;
-  font-size: clamp(6rem, 11vw, 12rem);
+  font-size: clamp(4.5rem, 7.6vw, 8rem);
   line-height: 0.8;
 }
 

@@ -115,6 +115,8 @@ main > [data-tone] {
   --rule: rgb(243 245 248 / 0.38);
   --accent: #ffffff;
   --mark: #ff7a52;
+  --on-mark: #12141a;
+  --depth: #0b2189;
 }
 
 /* the hero turns into a whiteprint in the light theme: blue ink on film */
@@ -126,6 +128,8 @@ main > [data-tone] {
   --rule: rgb(26 63 214 / 0.38);
   --accent: #1a3fd6;
   --mark: #c2360b;
+  --on-mark: #ffffff;
+  --depth: #0d1f73;
 }
 
 /* always light: certificate prints and the interview planner */

@@ -7,7 +7,7 @@
 
 .education > h2 {
   padding-inline: var(--gutter);
-  font-size: clamp(4rem, 13.2vw, 17rem);
+  font-size: clamp(3rem, 8vw, 10rem);
   line-height: 0.8;
 }
 
@@ -43,7 +43,7 @@
   display: flex;
   gap: 0.22em;
   overflow: hidden;
-  font-size: clamp(3.25rem, 5.9vw, 7.5rem);
+  font-size: clamp(2.5rem, 4.4vw, 5.5rem);
   line-height: 0.86;
 }
 
@@ -129,7 +129,7 @@
 
 @media (max-width: 61.99rem) {
   .education > h2 {
-    font-size: calc((100vw - 2 * var(--gutter)) / 4.2);
+    font-size: calc((100vw - 2 * var(--gutter)) / 5.8);
   }
 
   .education__route {

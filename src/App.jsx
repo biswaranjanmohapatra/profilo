@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Footer from './components/Footer.jsx';
 import Navigation from './components/Navigation.jsx';
+import { usePageMotion } from './hooks/usePageMotion.js';
 import About from './sections/About.jsx';
 import Certificates from './sections/Certificates.jsx';
 import Coding from './sections/Coding.jsx';
@@ -20,6 +21,7 @@ import Skills from './sections/Skills.jsx';
 const below = [About, Skills, Projects, MoreProjects, Coding, Education, Certificates, Learning, Resume, Contact];
 
 export default function App() {
+  usePageMotion();
   return (
     <>
       <a className="skip-link" href="#main">

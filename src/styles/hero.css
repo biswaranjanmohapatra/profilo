@@ -222,11 +222,14 @@
 }
 
 /*
- * Two separate spaces: the name with the words on the left, the machine on the right. The machine
- * is drawn inside its own box and clipped there, so it cannot reach the letters at any size or at
- * any moment of its movement. --name-h is the height of the three words for a width of 1.
+ * First names on top, the words in the middle, the surname at the foot, and the machine beside all
+ * three. It is drawn inside its own box and clipped there, so it cannot reach the letters at any
+ * size or at any moment of its movement.
  */
+/* --ex, --ey: where the depth of the letters points, set by hooks/usePointerDepth.js */
 .hero {
+  --ex: 1;
+  --ey: 1;
   container: hero / inline-size;
   position: relative;
   overflow: clip;
@@ -234,37 +237,51 @@
 
 .hero__sheet {
   --strip: 3.5rem;
-  --name-h: 0.6905;
-  --words: 17rem;
-  --name-w: min(53.5cqw, (100svh - var(--nav-h) - var(--strip) - var(--words)) / var(--name-h));
+  --belt: 6.5rem;
+  --name-w: min(46cqw, 84svh);
   display: grid;
-  grid-template: 'name space' auto 'copy space' 1fr 'strip strip' var(--strip) / var(--name-w) minmax(0, 1fr);
-  height: 100svh;
-  min-height: 40rem;
+  grid-template: 'hello space' auto 'first space' auto 'copy space' 1fr 'last space' auto 'strip strip' var(--strip) / calc(var(--name-w) + var(--gutter)) minmax(0, 1fr);
+  height: calc(100svh - var(--belt));
+  min-height: 36rem;
   padding-top: var(--nav-h);
 }
 
-.hero__name {
-  grid-area: name;
-  margin-left: var(--gutter);
-}
-
 .hero__hello {
-  padding-left: 2px;
+  grid-area: hello;
+  margin-left: var(--gutter);
+  padding: 0.35rem 0 0.35rem 2px;
   font-size: clamp(1.0625rem, 1.4cqw, 1.5rem);
   font-weight: 550;
   line-height: 1.5;
 }
 
+/* the two lines of the heading stand in different rows of the sheet */
 .name {
-  display: grid;
-  gap: calc(var(--name-w) * 0.024);
-  perspective: 50rem;
+  display: contents;
 }
 
-.name__word {
+.name__line {
   position: relative;
   display: block;
+  width: var(--name-w);
+  margin-left: var(--gutter);
+  perspective: 60rem;
+}
+
+.name__line--first {
+  grid-area: first;
+}
+
+.name__line--last {
+  grid-area: last;
+  margin-bottom: 3.75rem;
+}
+
+.name__turn {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotateX(calc((var(--ey) - 1) * 2.6deg)) rotateY(calc((1 - var(--ex)) * 2.6deg));
 }
 
 .name__letter {
@@ -275,20 +292,83 @@
   overflow: visible;
 }
 
+/* depth: the same shape, step by step further from the light */
+.name__side {
+  fill: var(--depth);
+}
+
+.name__side use {
+  transform: translate(calc(var(--i) * var(--ex) * var(--unit)), calc(var(--i) * var(--ey) * var(--unit)));
+}
+
+/* ----- selection frame with a cursor, as in a design tool ----- */
+.frame {
+  --reach: 0.65rem;
+  --knob: 0.5rem;
+  position: absolute;
+  inset: calc(var(--reach) * -1) calc(var(--reach) * -1.5) calc(var(--reach) * -1.5) calc(var(--reach) * -1);
+  border: 1.5px solid var(--fg);
+  pointer-events: none;
+}
+
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--knob) / -2 - 1px);
+  background:
+    linear-gradient(var(--fg) 0 0) 0 0,
+    linear-gradient(var(--fg) 0 0) 100% 0,
+    linear-gradient(var(--fg) 0 0) 0 100%,
+    linear-gradient(var(--fg) 0 0) 100% 100%;
+  background-size: var(--knob) var(--knob);
+  background-repeat: no-repeat;
+}
+
+.frame__cursor {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 0;
+  display: flex;
+  width: 0;
+  color: var(--mark);
+}
+
+.frame__cursor svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.25rem;
+  margin-left: -0.15rem;
+  fill: currentColor;
+}
+
+.frame__tag {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.2rem;
+  padding: 0.2rem 0.6rem;
+  background: var(--mark);
+  color: var(--on-mark);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
 .hero__copy {
   grid-area: copy;
   display: grid;
   align-content: center;
-  gap: 1.375rem;
+  justify-items: start;
+  gap: 1.5rem;
   margin-left: var(--gutter);
-  padding: 0.75rem 0 0.75rem 2px;
+  padding: 1rem 0 1.25rem 2px;
 }
 
 .hero__intro {
-  max-width: 35em;
-  font-size: clamp(1.0625rem, 1.45cqw, 1.5rem);
+  max-width: 34em;
+  font-size: clamp(1rem, 1.25cqw, 1.3125rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .hero__actions {
@@ -301,7 +381,7 @@
   container: space / size;
   grid-area: space;
   position: relative;
-  margin-left: calc(var(--gutter) + 1cqw);
+  margin-left: 1.25rem;
   overflow: clip;
   user-select: none;
 }
@@ -340,26 +420,53 @@
   transition: visibility 0s 0.35s;
 }
 
-/* low windows, such as a small laptop with its browser bars: text and buttons share one row */
-@media (min-aspect-ratio: 1/1) and (max-height: 50rem) {
+/* low windows, such as a small laptop with its browser bars: everything a little closer */
+@media (min-aspect-ratio: 1/1) and (max-height: 46rem) {
   .hero__sheet {
-    --words: 10.5rem;
-    min-height: 34rem;
+    --name-w: min(44cqw, 88svh);
+    min-height: 30rem;
   }
 
   .hero__copy {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
+    padding-block: 0.5rem 0.75rem;
   }
+}
 
-  .hero__actions {
-    flex-direction: column;
-  }
+/* ----- the belt: tools as keycaps, moving past -------------------------------------------- */
+.belt {
+  overflow: clip;
+  background: var(--bg-2);
+  border-top: 1.5px solid var(--rule);
+}
 
-  .hero__intro {
-    font-size: clamp(1rem, 1.25cqw, 1.25rem);
-  }
+.belt__track {
+  display: flex;
+  width: max-content;
+}
+
+.belt__run {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 100vw;
+  height: 6.4rem;
+}
+
+.belt__run li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-right: 2.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.belt .logokey {
+  --cap: 3rem;
+  --depth: 1rem;
+  --brand: #1a3fd6;
 }
 
 /* ----- title block: the strip every engineering sheet carries --------------------------- */
@@ -447,8 +554,46 @@
 @media (prefers-reduced-motion: no-preference) {
   .name__letter {
     transform-origin: 50% 100%;
-    animation: letter-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    animation-delay: calc(0.1s + var(--order) * 0.07s);
+    animation:
+      letter-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--order) * 0.07s) backwards,
+      letter-wave 9s calc(4s + var(--order) * 0.09s) ease-in-out infinite;
+  }
+
+  .frame {
+    animation: frame-in 0.7s cubic-bezier(0.65, 0, 0.2, 1) 2s backwards;
+  }
+
+  .frame__cursor {
+    animation: cursor-drift 7s 3s ease-in-out infinite;
+  }
+
+  .hero__still {
+    animation: float 7s 2.6s ease-in-out infinite;
+  }
+
+  .belt__track {
+    animation: belt 46s linear infinite;
+  }
+
+  .belt .logokey__cap {
+    animation: key-turn 6s calc(var(--i) * -0.7s) ease-in-out infinite;
+  }
+
+  .hero[data-paused] :is(.name__letter, .frame__cursor, .hero__still, .belt__track, .logokey__cap),
+  .hero[data-away] :is(.belt__track, .logokey__cap),
+  .belt:hover .belt__track {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .name__letter {
+      transition: translate 0.5s cubic-bezier(0.34, 1.8, 0.5, 1);
+    }
+
+    .name__letter:hover {
+      translate: 0 -9%;
+      transition-duration: 0.12s;
+    }
   }
 
   .hero__intro,
@@ -481,9 +626,67 @@
 
 @keyframes letter-in {
   from {
-    transform: translateY(55%) rotateX(-65deg);
+    transform: translateY(60%) rotateX(-80deg) rotateY(25deg);
     opacity: 0;
-    filter: blur(4px);
+  }
+}
+
+/* a wave runs through the name once in a while */
+@keyframes letter-wave {
+  0%,
+  9%,
+  100% {
+    rotate: x 0deg;
+    scale: 1;
+  }
+
+  4% {
+    rotate: x 32deg;
+    scale: 1.05;
+  }
+}
+
+@keyframes frame-in {
+  from {
+    clip-path: inset(-3rem calc(100% + 1rem) 100% -1rem);
+  }
+
+  to {
+    clip-path: inset(-3rem -9rem -4rem -1rem);
+  }
+}
+
+@keyframes cursor-drift {
+  30% {
+    translate: -1.1rem 0.3rem;
+  }
+
+  65% {
+    translate: 0.35rem 0.5rem;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -1.4%;
+    rotate: 0.7deg;
+  }
+}
+
+@keyframes belt {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes key-turn {
+  0%,
+  100% {
+    transform: rotateX(24deg) rotateY(-30deg);
+  }
+
+  50% {
+    transform: rotateX(14deg) rotateY(24deg);
   }
 }
 
@@ -547,59 +750,56 @@
   }
 }
 
-/* ----- portrait tablets: the name takes the full width, words and machine share the rest --- */
+/* ----- portrait tablets: the lines take the full width, words and machine share the middle --- */
 @media (min-width: 37.5rem) and (max-aspect-ratio: 1/1) {
   .hero__sheet {
-    --name-w: calc(100cqw - 2 * var(--gutter));
-    grid-template: 'name name' auto 'copy space' minmax(23rem, 1fr) 'strip strip' var(--strip) / 21rem minmax(0, 1fr);
+    --name-w: calc(100cqw - 2 * var(--gutter) - 0.6rem);
+    grid-template: 'hello hello' auto 'first first' auto 'copy space' minmax(23rem, 1fr) 'last last' auto 'strip strip' var(--strip) / 21rem minmax(0, 1fr);
     height: auto;
-    min-height: min(100svh, 80rem);
-  }
-
-  .hero__name {
-    margin-right: var(--gutter);
+    min-height: min(calc(100svh - var(--belt)), 66rem);
   }
 
   .hero__intro {
-    font-size: 1.25rem;
-  }
-
-  .hero__space {
-    margin-left: 1.5rem;
+    font-size: 1.1875rem;
   }
 }
 
-/* ----- phones: name, words, buttons, then the machine underneath ------------------------- */
+/* ----- phones: first names, the machine, the surname, then words and buttons --------------- */
 @media (max-width: 37.49rem) {
   :root {
     --nav-h: 3.5rem;
   }
 
   .hero__sheet {
-    --name-w: calc(100cqw - 2 * var(--gutter));
-    grid-template: 'name' auto 'copy' auto 'space' calc(94cqw * 720 / 680) 'strip' auto / minmax(0, 1fr);
+    --name-w: calc(100cqw - 2 * var(--gutter) - 0.5rem);
+    grid-template: 'hello' auto 'first' auto 'space' min(96cqw * 720 / 680, 50svh) 'last' auto 'copy' auto 'strip' auto / minmax(0, 1fr);
     height: auto;
     min-height: 0;
   }
 
-  .hero__name {
-    margin-right: var(--gutter);
+  .hero__hello {
+    font-size: 1.125rem;
   }
 
-  .hero__hello {
-    padding-block: 0.4rem 0.3rem;
-    font-size: 1.125rem;
+  .name__line--last {
+    margin-top: 0.75rem;
+    margin-bottom: 3.25rem;
+  }
+
+  .frame {
+    --reach: 0.45rem;
   }
 
   .hero__copy {
     margin-right: var(--gutter);
-    padding-block: 1.25rem 0;
+    padding-block: 0 1.75rem;
     gap: 1.125rem;
   }
 
   .hero__actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    width: 100%;
   }
 
   .hero__actions .btn {
@@ -607,11 +807,11 @@
   }
 
   .hero__intro {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
   }
 
   .hero__space {
-    margin-inline: 3cqw;
+    margin: 0.5rem 2cqw 0;
   }
 
   .tblock {

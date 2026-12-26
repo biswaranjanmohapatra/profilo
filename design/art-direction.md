@@ -49,7 +49,7 @@ The blueprint gives the colour, the sheet gives the layout, the machine gives th
 
 ### The hero
 
-The name stands on the left in three lines, the laptop on the right in a space of its own, and no part of it ever covers a letter. Seven punctuation keys have left the keyboard: brackets, comma, semicolon, equals. The display types a Java solution of his own (valid parentheses, from his public LeetCode repository), and whenever the code needs one of those characters, that key jumps. When the page scrolls on, the keys fly home and click into place.
+The first names stand on top, the words in the middle and the surname at the foot, in letters about half the size of the first version. The laptop has a space of its own beside them and never covers a letter. The letters are solid blocks: their depth turns with the pointer. The surname sits in the selection frame of a design tool, with its maker's cursor at the corner. Seven punctuation keys have left the keyboard: brackets, comma, semicolon, equals. The display types a Java solution of his own (valid parentheses, from his public LeetCode repository), and whenever the code needs one of those characters, that key jumps. When the page scrolls on, the keys fly home and click into place.
 
 ### Colour
 
@@ -68,8 +68,8 @@ Every section sets `data-tone`, and a tone defines its own background, text, sec
 
 - **Mona Sans** (variable, SIL Open Font License): the width axis at 84 % and weight 900 for display type, 100 % for text.
 - **Monaspace Krypton** (SIL Open Font License): only where a machine is speaking, such as part names, credential IDs, dates in the title block.
-- Body text 17 px on phones and up to 20 px on wide screens. Section headlines are 121 to 190 px at 1440 px wide, six to nine times the text next to them, and 52 to 108 px on a phone. The names of the two main projects are larger still.
-- The name is drawn as outlines, so every line is exactly as wide as the window at every size, in three different settings: always three lines, one for each part of the name.
+- Body text 17 px on phones and up to 20 px on wide screens. Section headlines are 78 to 115 px at 1440 px wide and 44 to 72 px on a phone. The names of the two main projects are larger still.
+- The name is drawn as outlines, so both lines are exactly equally wide at every size.
 
 ### Layout
 
@@ -77,7 +77,7 @@ Twelve columns at 1440 px (28 px margins, 24 px gaps), eight at 768 px, four at 
 
 | Section | Ground | Layout |
 | --- | --- | --- |
-| Hero | blue | machine between two lines of type, title block below |
+| Hero | blue | two lines of type with the words between them, machine beside, title block and keycap belt below |
 | About | graphite | statement across, keycaps cropped at the right edge, fact list |
 | Skills | blue | exploded machine with leader lines, then an unfolding parts list |
 | SDE Prep OS | film | devices held on the left, story passes on the right |

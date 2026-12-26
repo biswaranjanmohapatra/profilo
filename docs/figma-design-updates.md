@@ -37,7 +37,7 @@ BASE_URL=http://localhost:4173 node design/figma/capture.mjs
 | Board | Content | Source |
 | --- | --- | --- |
 | Audit | before and after, list of findings | [portfolio-audit.md](portfolio-audit.md) |
-| Hero | name left, laptop right | `screens-1440-dark.webp`, top left |
+| Hero | first names, text, surname in a selection frame, laptop beside them, keycap belt below | `screens-1440-dark.webp`, top left |
 | Name storyboard | 0, 260, 500, 800, 1100, 1400, 1700, 2600 ms | `name-*.webp`, [animation-specifications.md](animation-specifications.md) |
 | Skills, projects, coding, education, certificates, contact | all sections in page order | `screens-*`, `wireframes-*` |
 | Sizes | 1440, 768, 390 | one file each |
@@ -47,7 +47,8 @@ BASE_URL=http://localhost:4173 node design/figma/capture.mjs
 | | 1440 | 768 | 390 |
 | --- | --- | --- | --- |
 | Outer margin | 28 px | 16 px | 16 px |
-| Hero | two columns: name, laptop | name over the full width; text left, laptop right | one column: name, text, buttons, laptop, strip |
+| Hero | two columns: first names, text, surname; laptop | first names; text beside the laptop; surname | one column: first names, laptop, surname, text, buttons |
+| Capitals of the first line | 80 px | 86 px | 41 px |
 | Projects | text beside sticky devices | text over pictures | text over pictures |
 | Beyond the Code | three columns, GitHub over the full width | one column | one column |
 

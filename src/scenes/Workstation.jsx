@@ -145,7 +145,11 @@ function Machine({ host, sheet, running }) {
     sim.px = damp(sim.px, sim.tx, 3.2, dt);
     sim.py = damp(sim.py, sim.ty, 3.2, dt);
     const lean = 1 - out;
-    body.current.rotation.set(tmp.e.x + rad(sim.py * 2.6 * lean + out * 9), tmp.e.y + rad(sim.px * 3.6 * lean - out * 12), tmp.e.z + rad(-out * 3));
+    // and never stands quite still; both waves start at zero, where the picture hands over
+    const swing = Math.sin(sim.clock * 0.55) * lean;
+    const rise = Math.sin(sim.clock * 0.8) * lean;
+    body.current.position.y = pose.pos[1] + (rise + Math.abs(rise)) * 0.05;
+    body.current.rotation.set(tmp.e.x + rad(sim.py * 2.8 * lean + rise * 1.1 + out * 9), tmp.e.y + rad(sim.px * 5 * lean + swing * 2.6 - out * 12), tmp.e.z + rad(swing * 0.7 - out * 3));
     // and its lid comes down behind the reader
     lid.current.rotation.x = -rad(pose.lid * (1 - 0.72 * smoothstep(out, 0.35, 1)));
     body.current.updateMatrixWorld();

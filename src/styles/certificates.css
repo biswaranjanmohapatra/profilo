@@ -6,7 +6,7 @@
 }
 
 .certs__title {
-  font-size: calc((100vw - 2 * var(--gutter)) / 11.42);
+  font-size: calc((100vw - 2 * var(--gutter)) / 16);
 }
 
 .certs__intro {
@@ -227,7 +227,7 @@
 
 @media (max-width: 37.49rem) {
   .certs__title {
-    font-size: calc((100vw - 2 * var(--gutter)) / 5.75);
+    font-size: calc((100vw - 2 * var(--gutter)) / 7);
   }
 
   .gallery {

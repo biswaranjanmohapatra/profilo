@@ -1,3 +1,34 @@
+/* ===== shared by every section: headings that swing up, cards that lean (hooks/usePageMotion.js) === */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-rise] {
+    transform-origin: 0 100%;
+  }
+
+  [data-rise='wait'] {
+    opacity: 0;
+  }
+
+  [data-rise='in'] {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  :has(> :is(.chip, .sheet)) {
+    perspective: 80rem;
+  }
+
+  [data-leans] {
+    rotate: var(--lean, 0 1 0 0deg);
+    transition: rotate 0.25s ease-out;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: perspective(50rem) translateY(45%) rotateX(-55deg);
+    opacity: 0;
+  }
+}
+
 /* ===== about ============================================================================ */
 .about {
   position: relative;
@@ -31,7 +62,7 @@
 
 .about__statement {
   max-width: 17em;
-  font-size: clamp(2rem, 3.75vw, 4.75rem);
+  font-size: clamp(1.75rem, 2.9vw, 3.625rem);
 }
 
 .about__body {
@@ -108,7 +139,7 @@
 }
 
 .skills__head h2 {
-  font-size: clamp(3.25rem, 9.4vw, 11rem);
+  font-size: clamp(2.75rem, 6vw, 7rem);
 }
 
 .skills__stage {
@@ -520,14 +551,14 @@
   margin-top: 0.06em;
   margin-bottom: -0.2em;
   padding-bottom: 0.2em; /* the colour is a background, so it has to reach under the tails of y and g */
-  font-size: min(calc((100cqw - 2 * var(--gutter)) / 4.9), 27svh);
+  font-size: min(calc((100cqw - 2 * var(--gutter)) / 7.2), 19svh);
   color: transparent;
   background: linear-gradient(90deg, #1a3fd6 var(--fill), #848d9b var(--fill)) text;
 }
 
 .case--navy .case__name {
   --lit: 1;
-  font-size: min(calc((100cqw - 2 * var(--gutter)) / 3.38), 40svh);
+  font-size: min(calc((100cqw - 2 * var(--gutter)) / 5.2), 26svh);
   color: color-mix(in oklab, #f4f1e8 calc(var(--lit) * 100%), #5570bd);
 }
 
@@ -971,13 +1002,13 @@
   }
 
   .case--film .case__name {
-    font-size: calc((100cqw - 2 * var(--gutter)) / 3.25);
+    font-size: calc((100cqw - 2 * var(--gutter)) / 4.1);
     background: none;
     color: #1a3fd6;
   }
 
   .case--navy .case__name {
-    font-size: calc((100cqw - 2 * var(--gutter)) / 1.75);
+    font-size: calc((100cqw - 2 * var(--gutter)) / 2.4);
   }
 
   .case__use ol {

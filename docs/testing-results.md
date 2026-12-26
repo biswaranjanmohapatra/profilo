@@ -8,7 +8,7 @@
 | --- | --- |
 | `npm run lint` | no findings |
 | `npm test` | 55 of 55 pass |
-| `npm run test:browser`, local | 44 of 44 pass |
+| `npm run test:browser`, local | 47 of 47 pass |
 | axe, WCAG 2.2 AA rules, desktop and phone, dark and light, page and open viewer | no violations |
 | Private data in all files and in the build | none: no phone number, key, token or private address |
 
@@ -19,6 +19,7 @@
 | Sizes | 1920, 1440, 1280, 1024, 768, 600, 430, 390, 360 px: no errors, no sideways scrolling, no text or control outside the window, every picture loads |
 | Name | twenty letters in order, all visible at the end, readable as one text |
 | Laptop | covers no letter at ten sizes; in live 3D also with a moving pointer and while scrolling |
+| Movement | belt runs, pause button stops every loop, depth follows the pointer, all headings visible once reached |
 | Project names | not covered by the devices at nine sizes |
 | Menu, theme, back to top | links, marking, focus, Escape, remembered choice |
 | Certificates | five categories and "all", nine previews, zoom, next and previous, focus |
@@ -31,16 +32,16 @@
 
 | | Phone | Desktop | Aim |
 | --- | --- | --- | --- |
-| Performance | 94 | 100 | 90 |
+| Performance | 92 | 100 | 90 |
 | Accessibility | 100 | 100 | 95 |
 | Best practices | 100 | 100 | 90 |
 | SEO | 100 | 100 | 95 |
-| Largest Contentful Paint | 0.90 s | 0.27 s | under 2.5 s |
+| Largest Contentful Paint | 1.09 s | 0.32 s | under 2.5 s |
 | Cumulative Layout Shift | 0 | 0 | under 0.1 |
-| Total Blocking Time | 278 ms | 13 ms | |
-| Transferred | 494 KB | 494 KB | |
+| Total Blocking Time | 345 ms | 0 ms | |
+| Transferred | 497 KB | 497 KB | |
 
-The previous version scored 88 to 89 on a phone on the same machine and day. Two changes made the difference: the coding section sets up its animations only when it comes near, and every section starts on its own instead of all in one long task.
+The previous version scored 88 to 89 on a phone on the same machine and day; without the movement on the first screen the new one reached 94. Two changes made the difference: the coding section sets up its animations only when it comes near, and every section starts on its own instead of all in one long task.
 
 Interaction to Next Paint needs real visitors, so Lighthouse does not report it. It was not measured.
 

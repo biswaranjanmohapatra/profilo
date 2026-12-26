@@ -4,7 +4,7 @@ The site before the refinement, version `698a8b0` of 26 December 2026, looked at
 
 | Before | After |
 | --- | --- |
-| ![Old first screen: the laptop covers parts of the name](pictures/before-desktop-hero-dark.webp) | ![New first screen: name on the left, laptop on the right](pictures/after-desktop-hero-dark.webp) |
+| ![Old first screen: the laptop covers parts of the name](pictures/before-desktop-hero-dark.webp) | ![New first screen: first names on top, surname at the foot, laptop beside them](pictures/after-desktop-hero-dark.webp) |
 
 ## In short, from four points of view
 

@@ -59,7 +59,7 @@
 }
 
 .more__head h2 {
-  font-size: clamp(3.25rem, 9.4vw, 11rem);
+  font-size: clamp(2.75rem, 6vw, 7rem);
 }
 
 .rack {
@@ -264,7 +264,7 @@
 .module__face[data-plain] .module__summary {
   max-width: 17em;
   margin-top: 0.6rem;
-  font-size: clamp(1.75rem, 4.3vw, 4.25rem);
+  font-size: clamp(1.5rem, 3.1vw, 3.125rem);
   line-height: 1.04;
   letter-spacing: -0.03em;
 }
