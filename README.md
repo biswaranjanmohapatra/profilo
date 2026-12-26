@@ -21,7 +21,7 @@ The personal website of Biswa Ranjan Mohapatra, MCA student at Odisha University
 - Two case studies with real screenshots of the running apps, their architecture, and what is not built yet.
 - GitHub figures from the public API. If GitHub does not answer, the saved figures stay and the page says so.
 - Nine certificates with filters, a full viewer, single downloads and one ZIP.
-- A dark and a light theme. The first visit follows the system setting, later visits remember the choice.
+- A dark and a light theme. Dark is the default, and the site remembers a visitor's choice.
 - A résumé page that prints as one sheet of A4.
 - A contact form with clear error messages.
 

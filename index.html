@@ -36,9 +36,9 @@
       // Runs before the first paint: picks the theme and fetches only the hero picture this screen needs.
       (function () {
         var root = document.documentElement;
-        var theme = 'dark';
+        var theme = 'dark'; // the default for everyone, until the visitor chooses the light one
         try {
-          theme = localStorage.getItem('brm-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          if (localStorage.getItem('brm-theme') === 'light') theme = 'light';
         } catch (e) {}
         root.dataset.theme = theme;
         root.classList.add('js');

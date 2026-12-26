@@ -47,8 +47,9 @@ const github = (status = 200) => async (route) => {
   await route.fulfill({ status, json: status === 200 ? body : { message: 'API rate limit exceeded' }, headers: { 'access-control-allow-origin': '*' } });
 };
 
-async function open(browser, { query = '?render=still', answer = 200, theme = 'dark', motion = 'reduce', ...options } = DESKTOP) {
-  const context = await browser.newContext({ colorScheme: theme, reducedMotion: motion, ...options });
+async function open(browser, { query = '?render=still', answer = 200, theme, motion = 'reduce', ...options } = DESKTOP) {
+  const context = await browser.newContext({ colorScheme: 'light', reducedMotion: motion, ...options });
+  if (theme) await context.addInitScript((choice) => localStorage.setItem('brm-theme', choice), theme);
   const page = await context.newPage();
   const log = [];
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && log.push(`${m.type()}: ${m.text()}`));
@@ -141,16 +142,16 @@ check('mobile menu: opens, keeps the focus, closes with Escape, and leads on', a
   assert.ok(Math.abs(await top(page, 'certifications')) < 90);
 });
 
-check('theme: follows the system first, then the choice that was made', async (browser) => {
-  const { page } = await open(browser, { ...DESKTOP, theme: 'light' });
+check('theme: dark on a system set to light, then the choice that was made', async (browser) => {
+  const { page } = await open(browser, DESKTOP);
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
-  assert.equal(await theme(), 'light');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  assert.equal(await theme(), 'dark');
-  await page.reload();
   assert.equal(await theme(), 'dark');
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   assert.equal(await theme(), 'light');
+  await page.reload();
+  assert.equal(await theme(), 'light');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  assert.equal(await theme(), 'dark');
 });
 
 check('back to top', async (browser) => {
