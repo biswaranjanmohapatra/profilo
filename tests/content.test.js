@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { education } from '../src/data/education.js';
 import { contributions, featuredRepos, githubSnapshot } from '../src/data/github.js';
-import { leetcode } from '../src/data/leetcode.js';
 import { links, resume } from '../src/data/profile.js';
 import { majorProjects, moreProjects, projectFilters } from '../src/data/projects.js';
 import { skillGroups, skillLevels } from '../src/data/skills.js';
@@ -19,6 +18,8 @@ test('links are the ones Biswa gave', () => {
     github: 'https://github.com/biswaranjanmohapatra',
     linkedin: 'https://www.linkedin.com/in/biswa-ranjan-mohapatra-726417382/',
     leetcode: 'https://leetcode.com/u/biswa_ranjan_mohapatra_10/',
+    codeforces: 'https://codeforces.com/profile/Biswa_Ranjan',
+    codechef: 'https://www.codechef.com/users/biswa_ranjan_7',
     repository: 'https://github.com/biswaranjanmohapatra/profilo',
   });
   assert.deepEqual(
@@ -28,7 +29,7 @@ test('links are the ones Biswa gave', () => {
 });
 
 test('every project picture exists and has a text alternative', () => {
-  const pictures = [...majorProjects.flatMap((p) => [p.devices, ...p.screens, ...p.phone]), ...moreProjects.map((p) => p.image).filter(Boolean)];
+  const pictures = [...majorProjects.flatMap((p) => [p.devices, ...p.screens, ...p.phone, ...p.gallery.wide, ...p.gallery.phone]), ...moreProjects.map((p) => p.image).filter(Boolean)];
   for (const { src, alt } of pictures) {
     assert.ok(isThere(src), src);
     assert.ok(alt.length > 12, `${src} needs a real text alternative`);
@@ -47,13 +48,12 @@ test('every skill has a level and says where it was used', () => {
   }
 });
 
-test('GitHub and LeetCode figures add up', () => {
+test('GitHub figures add up', () => {
   const { from, to, total, counts } = contributions;
   assert.equal(counts.reduce((sum, n) => sum + n, 0), total);
   assert.equal((Date.parse(to) - Date.parse(from)) / 864e5 + 1, counts.length);
   assert.equal(new Date(from).getUTCDay(), 0, 'the calendar has to start on a Sunday');
   assert.ok(githubSnapshot.languages.reduce((sum, l) => sum + l.repos, 0) <= githubSnapshot.publicRepos);
-  assert.equal(leetcode.difficulty.reduce((sum, d) => sum + d.solved, 0), leetcode.solved);
   assert.equal(new Set(featuredRepos.map((r) => r.name)).size, featuredRepos.length);
 });
 
@@ -70,6 +70,20 @@ test('the site has no leftovers and no private data', () => {
   }
 });
 
-test('the résumé is only published together with its file', () => {
-  assert.equal(isThere(resume.url), resume.published, 'put the approved PDF in public/resume and set resume.published, or neither');
+test('one project has one name', () => {
+  for (const [file, content] of Object.entries(text)) {
+    if (file.endsWith('projects.js')) continue; // the subtitle is defined there
+    assert.doesNotMatch(content, /(?<!SDE Prep OS — )Daily Task Manager/, `${file} calls SDE Prep OS by its subtitle`);
+  }
+});
+
+test('the pictures below a project are not the ones on its devices', () => {
+  for (const { name, screens, phone, gallery } of majorProjects) {
+    const onDevices = [...screens, ...phone].map((shot) => shot.src);
+    for (const { src } of [...gallery.wide, ...gallery.phone]) assert.ok(!onDevices.includes(src), `${name} shows ${src} twice`);
+  }
+});
+
+test('the résumé file is there and is a PDF', () => {
+  assert.equal(readFileSync(pathOf(`public${resume.url}`)).subarray(0, 5).toString(), '%PDF-');
 });

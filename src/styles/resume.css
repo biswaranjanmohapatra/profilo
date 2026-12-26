@@ -13,7 +13,7 @@
 }
 
 .resume__side h2 {
-  font-size: calc(100cqi / 3.3);
+  font-size: calc(100cqi / 3.45);
 }
 
 @media (min-width: 62rem) {
@@ -140,7 +140,7 @@
   }
 
   .resume__side h2 {
-    font-size: min(calc(100cqi / 3.3), 13rem);
+    font-size: min(calc(100cqi / 3.45), 13rem);
   }
 }
 
@@ -172,6 +172,7 @@
 
   html,
   body {
+    color-scheme: light !important; /* the margin of the paper takes its colour from this */
     background: #fff !important;
   }
 

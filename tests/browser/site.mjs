@@ -15,7 +15,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { CERTIFICATE_CATEGORIES, certificateArchive, certificates } from '../../src/data/certificates.js';
-import { navigation, profile } from '../../src/data/profile.js';
+import { codingProfiles } from '../../src/data/codingProfiles.js';
+import { navigation, profile, resume } from '../../src/data/profile.js';
 import { formatDate } from '../../src/utils/format.js';
 
 const load = createRequire(import.meta.url);
@@ -31,32 +32,33 @@ const check = (name, run, args = []) => checks.push({ name, run, args });
 
 /* ---- helpers ------------------------------------------------------------------------------ */
 
-// GitHub's answers are played from here, so the result never depends on its hourly limit
-const GITHUB = {
-  user: { login: 'biswaranjanmohapatra', public_repos: 23, followers: 2 },
-  repos: [
-    { name: 'dailytaskmangers', language: 'TypeScript', stargazers_count: 3, pushed_at: '2026-12-25T10:00:00Z' },
-    { name: 'profilo', language: 'JavaScript', stargazers_count: 0, pushed_at: '2026-12-26T10:00:00Z' },
-  ],
-  events: [{ type: 'PushEvent', payload: {}, repo: { name: 'biswaranjanmohapatra/profilo' }, created_at: '2026-12-26T10:00:00Z' }],
+// the answers of /api/coding and GitHub are played from here, so no result depends on a limit or on today's figures
+const now = Date.now();
+const LIVE = {
+  codeforces: { ok: true, checkedAt: now, data: { ...codingProfiles.codeforces.figures, solved: 41, accepted: 52, submissions: 77, rating: 1012, maxRating: 1040, rank: 'newbie', contests: [{ name: 'Codeforces Round 1', on: '2027-01-02', rating: 1040, place: 900 }, { name: 'Codeforces Round 2', on: '2027-01-09', rating: 1012, place: 1400 }] } },
+  github: { ok: true, checkedAt: now, data: { publicRepos: 23, followers: 2, stars: 3, languages: [{ name: 'TypeScript', repos: 1 }, { name: 'JavaScript', repos: 1 }], pushedOn: {}, activity: [] } },
+};
+const refused = (route) => route.fulfill({ status: 503, json: { error: 'down' }, headers: { 'access-control-allow-origin': '*' } });
+const ANSWERS = {
+  all: (route) => route.fulfill({ json: LIVE }),
+  none: refused,
+  part: (route) => route.fulfill({ json: { ...LIVE, codeforces: { ok: false } } }),
+  nonsense: (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><p>Not JSON</p>' }),
+  silent: () => {}, // never answers
 };
 
-const github = (status = 200) => async (route) => {
-  const { pathname } = new URL(route.request().url());
-  const body = pathname.endsWith('/repos') ? GITHUB.repos : pathname.endsWith('/public') ? GITHUB.events : GITHUB.user;
-  await route.fulfill({ status, json: status === 200 ? body : { message: 'API rate limit exceeded' }, headers: { 'access-control-allow-origin': '*' } });
-};
-
-async function open(browser, { query = '?render=still', answer = 200, theme, motion = 'reduce', ...options } = DESKTOP) {
+async function open(browser, { query = '?render=still', answer = 'all', theme, motion = 'reduce', ...options } = DESKTOP) {
   const context = await browser.newContext({ colorScheme: 'light', reducedMotion: motion, ...options });
   if (theme) await context.addInitScript((choice) => localStorage.setItem('brm-theme', choice), theme);
   const page = await context.newPage();
+  page.setDefaultTimeout(10_000);
   const log = [];
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && log.push(`${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => log.push(`page error: ${e}`));
   page.on('requestfailed', (r) => log.push(`failed: ${r.url()}`));
   page.on('response', (r) => r.status() >= 400 && log.push(`${r.status()}: ${r.url()}`));
-  await page.route('https://api.github.com/**', github(answer));
+  await page.route('**/api/coding', ANSWERS[answer]);
+  await page.route('https://api.github.com/**', refused);
   await page.goto(`${BASE}/${query}`, { waitUntil: 'load' });
   return { page, log, context };
 }
@@ -89,12 +91,28 @@ async function scrollThrough(page) {
 
 /* ---- the page as a whole -------------------------------------------------------------------- */
 
-for (const [width, height, theme] of [[1920, 1080, 'dark'], [1440, 900, 'light'], [1024, 768, 'dark'], [768, 1024, 'light'], [390, 844, 'dark'], [360, 740, 'light']]) {
+for (const [width, height, theme] of [[1920, 1080, 'dark'], [1440, 900, 'light'], [1280, 720, 'dark'], [1024, 768, 'light'], [768, 1024, 'dark'], [600, 900, 'light'], [430, 932, 'dark'], [390, 844, 'light'], [360, 740, 'dark']]) {
   check(`${width} px, ${theme}: no errors, no sideways scrolling, every picture loads`, async (browser) => {
     const { page, log } = await open(browser, { viewport: { width, height }, theme, motion: 'no-preference' });
     await scrollThrough(page);
     assert.deepEqual(log, []);
     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0, 'the page scrolls sideways');
+    const cut = await page.evaluate(() => {
+      const strip = (e) => e && (/auto|scroll/.test(getComputedStyle(e).overflowX) || strip(e.parentElement)); // a row to swipe
+      const seen = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !e.closest('.sr-only, [aria-hidden="true"]:not(svg)') && !strip(e);
+      const found = [];
+      const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode()) {
+        const { currentNode: node } = texts;
+        if (!node.data.trim() || !seen(node.parentElement)) continue;
+        const words = document.createRange();
+        words.selectNodeContents(node);
+        if ([...words.getClientRects()].some((r) => r.right > innerWidth + 1)) found.push(node.data.slice(0, 40));
+      }
+      for (const link of document.querySelectorAll('a, button')) if (seen(link) && link.getBoundingClientRect().right > innerWidth + 1) found.push(`${link.tagName} ${link.innerText.slice(0, 40)}`);
+      return found;
+    });
+    assert.deepEqual(cut, [], 'text runs out of the window');
     const missing = await page.$$eval('img', async (list) => {
       const lost = [];
       for (const img of list.filter((i) => i.checkVisibility())) {
@@ -159,6 +177,94 @@ check('back to top', async (browser) => {
   await page.locator('.titleblock__top').click();
   await settled(page);
   assert.equal(await page.evaluate(() => scrollY), 0);
+});
+
+/* ---- the hero ------------------------------------------------------------------------------- */
+
+const LETTERS = profile.name.toUpperCase().replaceAll(' ', '');
+
+check('name: twenty letters arrive one after the other, in order, and stay', async (browser) => {
+  const { page } = await open(browser, { ...DESKTOP, motion: 'no-preference' });
+  const seen = await page.evaluate(
+    () =>
+      new Promise((done) => {
+        const letters = [...document.querySelectorAll('.name__letter')];
+        const order = [];
+        for (const a of letters.flatMap((l) => l.getAnimations({ subtree: true }))) a.currentTime = 0;
+        const start = performance.now();
+        const look = () => {
+          const t = performance.now() - start;
+          for (const a of letters.flatMap((l) => l.getAnimations({ subtree: true }))) a.currentTime = t;
+          for (const l of letters) if (!order.includes(l) && Number(getComputedStyle(l).opacity) > 0.02) order.push(l);
+          if (t < 2600) requestAnimationFrame(look);
+          else done({ order: order.map((l) => letters.indexOf(l)), text: letters.map((l) => l.dataset.letter).join(''), visible: letters.every((l) => getComputedStyle(l).opacity === '1') });
+        };
+        look();
+      }),
+  );
+  assert.equal(seen.text, LETTERS);
+  assert.deepEqual(seen.order, [...LETTERS].map((_, i) => i));
+  assert.ok(seen.visible, 'a letter is missing at the end');
+  assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' ').trim().toUpperCase().includes(profile.name.toUpperCase()), true, 'the heading has to be readable text as well');
+});
+
+/** The space of the laptop is clipped, so nothing in it can be drawn outside of its box. */
+const covered = (page) =>
+  page.evaluate(() => {
+    const space = document.querySelector('.hero__space');
+    const box = space.getBoundingClientRect();
+    const clipped = /clip|hidden/.test(getComputedStyle(space).overflow) || getComputedStyle(space).clipPath !== 'none';
+    const hits = [...document.querySelectorAll('.name__letter')].filter((l) => {
+      const b = l.getBoundingClientRect();
+      return b.left < box.right - 0.5 && b.right > box.left + 0.5 && b.top < box.bottom - 0.5 && b.bottom > box.top + 0.5;
+    });
+    return { clipped, hits: hits.map((l) => l.dataset.letter).join('') };
+  });
+
+check('name: the laptop never covers a letter, at any size', async (browser) => {
+  const { page } = await open(browser, DESKTOP);
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 657], [1280, 720], [1024, 768], [768, 1024], [600, 900], [430, 932], [390, 844], [360, 740]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(120);
+    assert.deepEqual(await covered(page), { clipped: true, hits: '' }, `${width} x ${height}`);
+  }
+});
+
+check('projects: the devices never cover the name of a project', async (browser) => {
+  const { page } = await open(browser, DESKTOP);
+  for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 657], [1280, 720], [1024, 768], [768, 1024], [430, 932], [390, 844], [360, 740]]) {
+    await page.setViewportSize({ width, height });
+    for (const id of ['projects', 'unc-itm']) {
+      await page.evaluate((i) => scrollTo({ top: document.getElementById(i).getBoundingClientRect().top + scrollY, behavior: 'instant' }), id);
+      await page.waitForTimeout(150);
+      // the picture is mostly empty around the devices, so its pixels are asked, not its box
+      const share = await page.locator(`#${id}`).evaluate(async (section) => {
+        const img = section.querySelector('.case__still img, img.case__still');
+        await img.decode();
+        const box = img.getBoundingClientRect();
+        const canvas = new OffscreenCanvas(Math.round(box.width), Math.round(box.height));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const range = document.createRange();
+        range.selectNodeContents(section.querySelector('.case__name'));
+        let hit = 0;
+        let all = 0;
+        for (const r of range.getClientRects()) {
+          const size = parseFloat(getComputedStyle(section.querySelector('.case__name')).fontSize);
+          const middle = (r.top + r.bottom) / 2;
+          for (let x = r.left + 4; x < r.right - 4; x += 8) {
+            for (let y = middle - size * 0.36; y < middle + size * 0.36; y += 8) {
+              all += 1;
+              const [px, py] = [Math.round(x - box.left), Math.round(y - box.top)];
+              if (px >= 0 && py >= 0 && px < canvas.width && py < canvas.height && ctx.getImageData(px, py, 1, 1).data[3] > 235) hit += 1;
+            }
+          }
+        }
+        return hit / all;
+      });
+      assert.ok(share < 0.005, `${id} at ${width} x ${height}: ${(share * 100).toFixed(1)} % of the name is covered`);
+    }
+  }
 });
 
 /* ---- certificates --------------------------------------------------------------------------- */
@@ -289,15 +395,55 @@ check('more projects: cards open and filters keep the right ones', async (browse
   }
 });
 
-check('GitHub: live figures when it answers, saved ones when it does not', async (browser) => {
-  for (const [answer, sentence] of [[200, /Live from the GitHub API/], [403, /did not answer just now/]]) {
+/* ---- the coding dashboard ------------------------------------------------------------------- */
+
+const card = (page, id) => page.locator(`.chip[data-platform="${id}"]`);
+const status = (page, id) => card(page, id).getAttribute('data-status');
+const total = (page) => page.locator('.core__number').innerText();
+const { leetcode, codeforces, codechef } = codingProfiles;
+
+for (const [answer, forces, hub] of [['all', 'live', 'live'], ['none', 'failed', 'failed'], ['part', 'failed', 'live'], ['nonsense', 'failed', 'failed']]) {
+  check(`coding: ${answer} of the answers arrive`, async (browser) => {
     const { page } = await open(browser, { ...DESKTOP, answer });
     await page.locator('#coding').scrollIntoViewIfNeeded();
-    await page.locator('.github__status', { hasText: sentence }).waitFor({ timeout: 8000 });
-    const text = await page.locator('#coding').innerText();
-    assert.equal(/23 public repositories/.test(text), answer === 200);
-    assert.equal(/3 stars, 2 followers|3 stars.*2 followers/s.test(text), answer === 200);
+    await page.waitForFunction(([a, b]) => document.querySelector('.chip[data-platform="codeforces"]').dataset.status === a && document.querySelector('.chip[data-platform="github"]').dataset.status === b, [forces, hub], { timeout: 8000 });
+    assert.equal(await status(page, 'leetcode'), 'dated');
+    assert.equal(await status(page, 'codechef'), 'dated');
+    const solved = forces === 'live' ? LIVE.codeforces.data.solved : codeforces.figures.solved;
+    await page.waitForFunction((n) => document.querySelector('.core__number').innerText.trim().startsWith(String(n)), leetcode.figures.solved + solved + codechef.figures.solved);
+    const text = await card(page, 'codeforces').innerText();
+    assert.match(text, forces === 'live' ? /1,012/ : /Unrated/);
+    assert.match(text, forces === 'live' ? /from the official Codeforces API/ : /did not answer just now\. Last updated/);
+    assert.match(await card(page, 'github').innerText(), hub === 'live' ? /from the official GitHub API/ : /did not answer just now\. Last updated/);
+    for (const id of ['leetcode', 'codeforces', 'codechef', 'github']) assert.match(await card(page, id).innerText(), /Last updated \d/, `${id} has no date`);
+  });
+}
+
+check('coding: while an answer is late, the saved figures show with their date', async (browser) => {
+  const { page } = await open(browser, { ...DESKTOP, answer: 'silent' });
+  await page.locator('#coding').scrollIntoViewIfNeeded();
+  await page.locator('.chip[data-platform="codeforces"][data-status="loading"]').waitFor();
+  assert.match(await card(page, 'codeforces').innerText(), /Asking Codeforces for the latest figures\. Until then/);
+  assert.ok((await total(page)).trim().startsWith('250'));
+});
+
+check('coding: four profiles, each with the right address', async (browser) => {
+  const { page } = await open(browser, DESKTOP);
+  for (const [id, label] of [['leetcode', 'View LeetCode Profile'], ['codeforces', 'View Codeforces Profile'], ['codechef', 'View CodeChef Profile'], ['github', 'Explore My GitHub']]) {
+    const link = card(page, id).getByRole('link', { name: label });
+    assert.equal(await link.getAttribute('href'), codingProfiles[id].url);
+    assert.equal(await link.getAttribute('target'), '_blank');
   }
+  for (const id of ['codeforces', 'codechef']) assert.ok((await page.locator(`:is(.hero, .contact, footer) a[href="${codingProfiles[id].url}"]`).count()) >= 3, `${id} is missing in the hero, contact or footer`);
+});
+
+check('coding: LeetCode and CodeChef are never asked', async (browser) => {
+  const { page } = await open(browser, DESKTOP);
+  const asked = [];
+  page.on('request', (r) => asked.push(new URL(r.url()).hostname));
+  await page.reload();
+  await scrollThrough(page);
+  assert.deepEqual([...new Set(asked)].filter((host) => /leetcode|codechef|codeforces/.test(host)), []);
 });
 
 check('contact form: names what is missing, then hands over to the email app', async (browser) => {
@@ -320,6 +466,15 @@ check('contact form: names what is missing, then hands over to the email app', a
   await field('email').fill('test@example.com');
   assert.equal(await page.locator('.field__error').count(), 0);
   assert.equal(await page.locator('.contact__status').innerText(), '', 'nothing may be reported before it happened');
+});
+
+check('résumé: opens as a PDF and downloads under its name, on a desktop and a phone', async (browser) => {
+  for (const options of [DESKTOP, PHONE]) {
+    const { page } = await open(browser, options);
+    assert.equal(await page.getByRole('link', { name: /^View Resume/ }).getAttribute('href'), resume.url);
+    const data = await expectDownload(page, page.getByRole('link', { name: 'Download Resume' }), { url: resume.url, name: 'Biswa_Ranjan_Mohapatra_Resume.pdf' });
+    assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+  }
 });
 
 check('résumé: the page prints as one sheet of A4', async (browser) => {
@@ -355,7 +510,8 @@ check('no WebGL: the still pictures stay and nothing breaks', async (browser) =>
 check('no scripts: every section and every download is there', async (browser) => {
   const { page } = await open(browser, { ...DESKTOP, javaScriptEnabled: false });
   for (const { id } of navigation) assert.ok(await page.locator(`#${id}`).isVisible(), id);
-  assert.equal(await page.locator('a[download]').count(), certificates.length + 1);
+  assert.ok(await page.$$eval('.name__letter', (l) => l.length === 20 && l.every((e) => e.checkVisibility())));
+  assert.equal(await page.locator('a[download]').count(), certificates.length + 2); // the ZIP and the résumé
   await expectDownload(page, page.locator(`[data-id="${certificates[0].id}"] a[download]`), { url: certificates[0].pdfUrl, name: certificates[0].downloadFilename });
 });
 
@@ -364,6 +520,18 @@ check('live 3D: the workstation takes over from its picture', async (browser) =>
   await page.locator('.hero[data-live]').waitFor({ timeout: 90_000 });
   await page.waitForTimeout(1500);
   assert.ok((await page.locator('.hero canvas').first().screenshot()).length > 20_000, 'the scene is empty');
+  const laptop = () => page.locator('.hero canvas').first().evaluate((c) => { const b = c.getBoundingClientRect(); return [b.width, b.height].map(Math.round); });
+  assert.ok((await laptop()).every((n) => n > 100));
+  for (const [x, y] of [[60, 60], [1000, 640], [500, 100]]) {
+    await page.mouse.move(x, y);
+    await page.waitForTimeout(250);
+    assert.deepEqual(await covered(page), { clipped: true, hits: '' }, `pointer at ${x}, ${y}`);
+  }
+  for (const y of [80, 240, 420]) {
+    await page.evaluate((v) => scrollTo({ top: v, behavior: 'instant' }), y);
+    await page.waitForTimeout(250);
+    assert.deepEqual(await covered(page), { clipped: true, hits: '' }, `scrolled by ${y}`);
+  }
   assert.deepEqual(log.filter((line) => !/GPU stall|software WebGL|KHR_parallel_shader_compile/i.test(line)), []);
 }, SOFTWARE_GL);
 

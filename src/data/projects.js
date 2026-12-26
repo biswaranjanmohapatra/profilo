@@ -1,71 +1,90 @@
 /*
  * Projects. Every feature listed under `features` was checked in the source code or the running
- * app; anything that is not built yet belongs in `notYet`. Screenshots are real captures.
+ * app; anything that is not built yet belongs in `planned`. Screenshots are real captures.
  */
 
 const shot = (file, caption, alt) => ({ src: `/images/projects/${file}.webp`, caption, alt });
 
 export const majorProjects = [
   {
-    id: 'daily-task-manager',
-    name: 'Daily Task Manager',
-    subtitle: 'A 180-day plan for software engineering interviews',
+    id: 'sde-prep-os',
+    name: 'SDE Prep OS',
+    subtitle: 'Daily Task Manager',
+    line: 'Software engineering preparation, daily study management and coding practice in one application.',
     live: 'https://dailytaskmangers.vercel.app/',
     source: 'https://github.com/biswaranjanmohapatra/dailytaskmangers',
     tone: 'film',
-    devices: { src: '/images/projects/daily-task-manager-devices.webp', alt: 'Daily Task Manager open on a laptop and a phone' },
-    overview:
-      'Inside the app it is called SDE Prep OS. It turns six months of Java, DSA, SQL, operating systems, DBMS and networking into dated days, then shows exactly what to do today.',
-    problem:
-      'Interview preparation is scattered over problem sheets, courses and notes. The hard part is deciding what to study today, and remembering what to revise next week.',
+    devices: { src: '/images/projects/sde-prep-os-devices.webp', alt: 'SDE Prep OS open on a laptop and a phone' },
+    overview: 'A planner that turns six months of Java, DSA, SQL, operating systems, DBMS and networking into dated days, and shows exactly what to do today.',
+    problem: 'Interview preparation is scattered over problem sheets, courses and notes. The hard part is deciding what to study today, and remembering what to revise next week.',
     users: 'Students and job seekers preparing for software engineering interviews.',
-    solution:
-      'You choose a start date and how many hours you can study. The planner lays out 180 days, gives each one a fixed list of tasks, and carries unfinished work forward. Progress is saved on the device first, then synced to your account.',
+    solution: 'You choose a start date and how many hours you can study. The planner lays out 180 days, gives each one a fixed list of tasks, and carries unfinished work forward.',
     features: [
       'Dated 180-day roadmap with a fixed daily plan and carry-forward',
       '1,269 coding questions from four sources, including Striver’s A2Z sheet',
       'Revision queue, calendar, streaks and progress analytics',
       'Email and Google sign-in, with progress synced per user',
       'Backups you can export and import as a file',
-      'Android app from the same code base, with native reminders',
+      'Android app from the same code base',
+      'Local on-device reminders',
     ],
-    notYet: 'Push notifications sent from a server are not built yet. Reminders run on the device.',
+    planned: 'Server-based push notifications.',
+    workflow: [
+      { step: 'Plan', detail: 'Choose a start date and your study hours. The 180 days are laid out from there.' },
+      { step: 'Study', detail: 'Open today’s list, follow the links and mark each task as solved.' },
+      { step: 'Flag', detail: 'Mark what did not stick. It waits in the revision queue.' },
+      { step: 'Carry on', detail: 'Unfinished tasks move to the next day. Streaks and analytics follow along.' },
+    ],
     architecture: [
-      { part: 'Interface', detail: 'React 19 and TypeScript on TanStack Start' },
-      { part: 'On the device', detail: 'Versioned local store with migrations' },
-      { part: 'In the cloud', detail: 'Supabase sign-in and per-user sync' },
-      { part: 'On the phone', detail: 'Capacitor shell with Android reminders' },
+      { part: 'Android app', detail: 'A Capacitor shell with native reminders', then: 'shows' },
+      { part: 'Interface', detail: 'React 19 and TypeScript on TanStack Start', then: 'saves first to' },
+      { part: 'Device store', detail: 'Versioned data in localStorage, with migrations', then: 'then syncs with' },
+      { part: 'Supabase', detail: 'Sign-in, and one set of rows per user' },
     ],
-    approach:
-      'Every change is saved on the device first and synced to the account afterwards. Work goes through pull requests with automated tests, and a GitHub Actions workflow builds the Android app.',
+    challenges: [
+      { title: 'Two devices, one plan', text: 'Progress can change on a laptop and a phone at the same time. For every record the newer change wins, and a task deleted on one device does not come back from the other. The merge rules are pure functions with unit tests.' },
+      { title: 'A clock nobody can move', text: 'A streak depends on what day it is. The app takes the time from the server and counts on from there, so changing the phone’s clock does not move it to another day. Offline it uses the device clock.' },
+      { title: 'Updates without lost progress', text: 'Saved data has a version. When its shape changes, a migration brings old data along, and a backup copy is written before anything is touched.' },
+    ],
+    contribution: 'This is my own project: the idea, the study plan, the repository and the deployment. Changes go through pull requests, with automated tests and a GitHub Actions workflow that builds the Android app.',
     stack: ['TypeScript', 'React 19', 'TanStack Start', 'Tailwind CSS', 'Radix UI', 'Supabase', 'Capacitor', 'GitHub Actions'],
+    // on the laptop and the phone beside the text
     screens: [
-      { step: 'overview', ...shot('daily-task-manager-dashboard', 'Dashboard', 'Daily Task Manager dashboard: day 1 of 180, today’s twelve tasks and overall progress') },
-      { step: 'problem', ...shot('daily-task-manager-roadmap', 'Six-month roadmap', 'Roadmap page: the six-month plan with each day’s subjects as cards') },
-      { step: 'features', ...shot('daily-task-manager-a2z', 'Striver A2Z tracker', 'Striver A2Z tracker: 495 problems with status, difficulty and links') },
-      { step: 'build', ...shot('daily-task-manager-analytics', 'Analytics', 'Analytics page: streaks, items finished this week and weekly output') },
+      { step: 'overview', ...shot('sde-prep-os-dashboard', 'Dashboard', 'SDE Prep OS dashboard: day 1 of 180, today’s twelve tasks and overall progress') },
+      { step: 'problem', ...shot('sde-prep-os-roadmap', 'Six-month roadmap', 'Roadmap page: the six-month plan with each day’s subjects as cards') },
+      { step: 'features', ...shot('sde-prep-os-a2z', 'Striver A2Z tracker', 'Striver A2Z tracker: 495 problems with status, difficulty and links') },
+      { step: 'build', ...shot('sde-prep-os-analytics', 'Analytics', 'Analytics page: streaks, items finished this week and weekly output') },
     ],
     phone: [
-      shot('daily-task-manager-mobile', 'Dashboard on a phone', 'Daily Task Manager dashboard on a phone'),
-      shot('daily-task-manager-mobile-today', 'Today’s plan on a phone', 'Today’s plan on a phone: 9 of 12 tasks completed'),
+      shot('sde-prep-os-mobile', 'Dashboard on a phone', 'SDE Prep OS dashboard on a phone'),
+      shot('sde-prep-os-mobile-today', 'Today’s plan on a phone', 'Today’s plan on a phone: 9 of 12 tasks completed'),
     ],
+    // below the text: only views the devices do not show
+    gallery: {
+      wide: [
+        shot('sde-prep-os-today', 'Today’s Plan, with the streak', 'Today’s Plan in SDE Prep OS: 5 of 9 tasks completed, 3.5 of 8 hours, and a six-day streak on the streak calendar'),
+        shot('sde-prep-os-revision', 'Revision queue', 'Revision queue: nine topics from three subjects, flagged to be studied again'),
+      ],
+      phone: [
+        shot('sde-prep-os-mobile-calendar', 'Calendar on a phone', 'Calendar on a phone: six finished days in December, and today in red'),
+        shot('sde-prep-os-mobile-analytics', 'Progress on a phone', 'Analytics on a phone: a six-day streak and 45 items finished this week'),
+      ],
+    },
     captureNote: 'Screens captured from the app running on 26 December 2026 with a sample plan.',
   },
   {
     id: 'unc-itm',
     name: 'UNC ITM',
-    subtitle: 'A batch site and student portal for my college department',
+    subtitle: 'Batch site and student portal',
+    line: 'One shared place for the students of my former college department.',
     live: 'https://unc-itm.vercel.app/',
     source: 'https://github.com/biswaranjanmohapatra/adaspur-itm-batch-site',
     tone: 'navy',
     devices: { src: '/images/projects/unc-itm-devices.webp', alt: 'UNC ITM on a laptop, with its lamp sign-in page on a phone in front' },
-    overview:
-      'A tribute site and student portal for the B.Sc. ITM batches of Udayanath Autonomous College of Science and Technology, Adaspur, the department I graduated from.',
-    problem:
-      'Five batches of one department, with no shared place for their students, messages and memories.',
+    overview: 'A tribute site and student portal for the B.Sc. ITM batches of Udayanath Autonomous College of Science and Technology, Adaspur, the department I graduated from.',
+    problem: 'Five batches of one department, with no shared place for their students, messages and memories.',
     users: 'Students of the five B.Sc. ITM batches from 2021–24 to 2025–28, and the site’s administrators.',
-    solution:
-      'A public landing page presents the department and its batches. Students register, confirm their email and sign in to a dashboard with their batch’s messages and student profiles. Administration sits on a separate, restricted page.',
+    solution: 'A public landing page presents the department and its batches. Students register, confirm their email and sign in to a dashboard with their batch’s messages and student profiles. Administration sits on a separate, restricted page.',
     features: [
       'Registration with validated fields and email confirmation',
       'A lamp on the sign-in page: its switch turns on the light and the form',
@@ -74,15 +93,25 @@ export const majorProjects = [
       'Forgotten-password and reset flow',
       'Database rules that decide what each account may read',
     ],
-    notYet: null,
-    architecture: [
-      { part: 'Interface', detail: 'React 18 and TypeScript, built with Vite' },
-      { part: 'Accounts', detail: 'Supabase Auth with email confirmation' },
-      { part: 'Data', detail: 'Postgres with row-level security' },
-      { part: 'Glue', detail: 'A trigger creates the student record with the account' },
+    planned: null,
+    workflow: [
+      { step: 'Pick a batch', detail: 'Five cards on the landing page, from 2021–24 to 2025–28.' },
+      { step: 'Register', detail: 'The registration number is checked while it is typed. It says which batch a student belongs to.' },
+      { step: 'Confirm', detail: 'A link by email activates the account.' },
+      { step: 'Sign in', detail: 'Switch on the lamp, enter the password, and the dashboard opens.' },
     ],
-    approach:
-      'Access rules live in the database, not only in the interface. Registration and profile rules sit in small modules of their own, covered by unit tests, and dashboard data goes through a query cache.',
+    architecture: [
+      { part: 'Interface', detail: 'React 18 and TypeScript, built with Vite', then: 'signs in through' },
+      { part: 'Supabase Auth', detail: 'Accounts, email confirmation and password reset', then: 'identifies you to' },
+      { part: 'Row-level security', detail: 'Rules in the database, checked for every query', then: 'guards' },
+      { part: 'Postgres', detail: 'Students, roles and batch messages' },
+    ],
+    challenges: [
+      { title: 'No account without a student', text: 'An account and its student record have to appear together. A database trigger creates both in one transaction, so registration works whether or not email confirmation is switched on.' },
+      { title: 'Rules that cannot be skipped', text: 'Hiding a button protects nothing. What an account may read is decided by row-level security in the database, whatever the page shows.' },
+      { title: 'Numbers with a meaning', text: 'A registration number carries the batch and the roll number. The checks sit in a small module of their own, covered by unit tests, and explain what is wrong in plain words.' },
+    ],
+    contribution: 'I started this site for my own department and run it: the idea, the content, the repository and the deployment. Access rules and validation have their own modules and tests.',
     stack: ['TypeScript', 'React 18', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Supabase', 'TanStack Query', 'Framer Motion', 'Vitest'],
     screens: [
       { step: 'overview', ...shot('unc-itm-home', 'Landing page', 'UNC ITM landing page: the college crest and name in white and gold on navy') },
@@ -95,6 +124,13 @@ export const majorProjects = [
       shot('unc-itm-mobile-login', 'Lamp on', 'The same page with the lamp on: the sign-in form has appeared'),
       shot('unc-itm-mobile', 'Landing page on a phone', 'UNC ITM landing page on a phone'),
     ],
+    gallery: {
+      wide: [shot('unc-itm-reset', 'Password reset', 'Password reset page: one field for the email address and a button that sends the link')],
+      phone: [
+        shot('unc-itm-mobile-register', 'Live validation', 'Registration on a phone: the number 12 is refused, with the expected format written below the field'),
+        shot('unc-itm-mobile-batches', 'Batches on a phone', 'Batch selection on a phone: cards in two columns'),
+      ],
+    },
     captureNote: 'Screens captured from the site’s own code running locally on 26 December 2026.',
   },
 ];

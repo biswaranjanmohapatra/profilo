@@ -283,7 +283,7 @@
 
 .part {
   display: grid;
-  grid-template-columns: 1.375rem 1fr;
+  grid-template-columns: 2rem 1fr;
   gap: 0.75rem;
   padding-block: 0.7rem;
   border-top: 1.5px solid var(--rule);
@@ -297,25 +297,14 @@
 .part__icon {
   display: grid;
   place-items: center;
-  width: 1.375rem;
-  height: 1.375rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--rule);
 }
 
 .part__icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.part__mark {
-  width: 0.75rem;
-  height: 0.75rem;
-  background: currentColor;
-}
-
-.part[data-level='studied'] .part__mark,
-.part[data-level='learning'] .part__mark {
-  background: none;
-  box-shadow: inset 0 0 0 2px currentColor;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .part__where {
@@ -466,7 +455,7 @@
 .case__still {
   position: absolute;
   bottom: -7svh;
-  width: min(66cqw, 104svh);
+  width: min(58cqw, 86svh);
   max-width: none;
   height: auto;
   user-select: none;
@@ -531,14 +520,14 @@
   margin-top: 0.06em;
   margin-bottom: -0.2em;
   padding-bottom: 0.2em; /* the colour is a background, so it has to reach under the tails of y and g */
-  font-size: calc((100cqw - 2 * var(--gutter)) / 8.02);
+  font-size: min(calc((100cqw - 2 * var(--gutter)) / 4.9), 27svh);
   color: transparent;
   background: linear-gradient(90deg, #1a3fd6 var(--fill), #848d9b var(--fill)) text;
 }
 
 .case--navy .case__name {
   --lit: 1;
-  font-size: calc((100cqw - 2 * var(--gutter)) / 3.38);
+  font-size: min(calc((100cqw - 2 * var(--gutter)) / 3.38), 40svh);
   color: color-mix(in oklab, #f4f1e8 calc(var(--lit) * 100%), #5570bd);
 }
 
@@ -615,30 +604,49 @@
   line-height: 1.35;
 }
 
-.case__planned {
-  color: var(--fg-2);
-}
-
+/* the layers of the system, joined by what one does with the next */
 .case__layers {
   margin-top: 1rem;
-  border-top: 3px solid currentColor;
 }
 
-.case__layers > div {
+.case__layers li {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.75rem;
-  padding-block: 0.65rem;
-  border-bottom: 1.5px solid var(--rule);
   line-height: 1.35;
 }
 
-.case__layers dt {
-  font-weight: 650;
+.case__layers strong,
+.case__layers span {
+  padding-inline: 0.9rem;
+  border-inline: 2px solid currentColor;
 }
 
-.case__layers dd {
+.case__layers strong {
+  padding-top: 0.55rem;
+  border-top: 2px solid currentColor;
+  font-weight: 700;
+}
+
+.case__layers span {
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid currentColor;
+}
+
+.case__layers em {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.1rem;
+  margin-left: 1.6rem;
+  font-size: 0.9375rem;
+  font-style: normal;
   color: var(--fg-2);
+}
+
+.case__layers em::before {
+  align-self: stretch;
+  width: 2px;
+  background: var(--fg);
+  content: '';
 }
 
 .case__stack {
@@ -653,6 +661,113 @@
   border: 1.5px solid var(--rule);
   font-size: 0.9375rem;
   font-weight: 550;
+}
+
+.case__detail {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3rem, 6cqw, 6rem) clamp(1.5rem, 3cqw, 3.5rem);
+  padding: clamp(3rem, 6cqw, 6rem) var(--gutter) 0;
+}
+
+.case__detail h4 {
+  font-size: clamp(1.5rem, 2.1cqw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.case__use {
+  grid-column: 1 / -1;
+}
+
+/* one line through four stations */
+.case__use ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+.case__use li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.75rem clamp(1rem, 2.2cqw, 2.5rem) 0 0;
+}
+
+.case__use li::before {
+  position: absolute;
+  top: 0.4375rem;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: currentColor;
+  content: '';
+}
+
+.case__use li:last-child::before {
+  width: 0.9rem;
+}
+
+.case__use li::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  border: 3px solid currentColor;
+  background: var(--bg);
+  content: '';
+}
+
+.case__use li:last-child::after {
+  background: currentColor;
+}
+
+.case__use strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.case__hard {
+  grid-column: 1 / span 7;
+}
+
+.case__hard dl {
+  margin-top: 1.25rem;
+  border-top: 3px solid currentColor;
+}
+
+.case__hard dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.35rem 1.5rem;
+  padding-block: 1.1rem;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.case__hard dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.case__mine {
+  grid-column: 8 / -1;
+}
+
+.case__mine p {
+  margin-top: 1.25rem;
+  font-size: clamp(1.25rem, 1.75cqw, 1.75rem);
+  line-height: 1.28;
+}
+
+.case__line {
+  margin-top: 0.75rem;
 }
 
 /* real captures, flat and at full quality */
@@ -697,29 +812,19 @@
 }
 
 .screens--planner > :nth-child(4) {
-  grid-column: 1 / span 5;
-}
-
-.screens--planner > :nth-child(5) {
-  grid-column: 6 / span 7;
-}
-
-.screens--college > :nth-child(1) {
-  grid-column: 1 / span 3;
-  grid-row: 1;
-}
-
-.screens--college > :nth-child(2) {
-  grid-column: 4 / span 9;
-  grid-row: 1;
-}
-
-.screens--college > :nth-child(3) {
   grid-column: 1 / span 9;
 }
 
+.screens--planner > .screens__note {
+  grid-column: 10 / -1;
+}
+
+.screens--college > :nth-child(-n + 3) {
+  grid-column: span 2;
+}
+
 .screens--college > :nth-child(4) {
-  grid-column: 10 / span 3;
+  grid-column: 7 / -1;
 }
 
 .lamp__screen {
@@ -835,6 +940,22 @@
     margin-inline: var(--gutter);
     padding-block: 2.75rem 0;
   }
+
+  .case__detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding-top: 3.5rem;
+  }
+
+  .case__use ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .case__hard,
+  .case__mine {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 37.49rem) {
@@ -844,18 +965,49 @@
     line-height: 0.84;
   }
 
-  .case__name span {
+  .case--navy .case__name span,
+  .case__name span:first-child {
     display: block;
   }
 
   .case--film .case__name {
-    font-size: calc((100cqw - 2 * var(--gutter)) / 3.7);
+    font-size: calc((100cqw - 2 * var(--gutter)) / 3.25);
     background: none;
     color: #1a3fd6;
   }
 
   .case--navy .case__name {
     font-size: calc((100cqw - 2 * var(--gutter)) / 1.75);
+  }
+
+  .case__use ol {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  /* on phones the line runs down the side */
+  .case__use li {
+    padding: 0 0 1.5rem 2rem;
+  }
+
+  .case__use li::before,
+  .case__use li:last-child::before {
+    top: 0.25rem;
+    left: 0.4375rem;
+    width: 3px;
+    height: 100%;
+  }
+
+  .case__use li:last-child::before {
+    height: 0;
+  }
+
+  .case__use li::after {
+    top: 0.25rem;
+  }
+
+  .case__hard dl > div {
+    grid-template-columns: 1fr;
   }
 
   /* the captures become a strip to swipe through */

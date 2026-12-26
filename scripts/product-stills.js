@@ -15,7 +15,7 @@ const jobs = [
   ['brm.png', 'public/images/about/brm-keys.webp', 1500],
   ['exploded.png', 'public/images/skills/exploded.webp', 1400],
   ['ex_shadow.png', 'public/textures/shadow-exploded.webp', 500, { quality: 60 }], // for the live scene
-  ['dtm.png', 'public/images/projects/daily-task-manager-devices.webp', 1500],
+  ['dtm.png', 'public/images/projects/sde-prep-os-devices.webp', 1500],
   ['unc.png', 'public/images/projects/unc-itm-devices.webp', 1500],
   // the cable runs off the left edge of the page, so that side is not faded
   ['cable-desk.png', 'public/images/education/cable-desk.webp', 2000, { left: false, quality: 74 }],

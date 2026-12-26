@@ -159,8 +159,8 @@
   }
 }
 
-@media (min-width: 37.5rem) and (max-width: 61.99rem) {
+@media (min-width: 46rem) and (max-width: 61.99rem) {
   .education__entries {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

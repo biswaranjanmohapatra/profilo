@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
-import BrandIcon from '../components/BrandIcon.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
+import SkillIcon from '../components/SkillIcon.jsx';
 import Still from '../components/Still.jsx';
 import { skillGroups, skillLevels } from '../data/skills.js';
 import { useInView } from '../hooks/useInView.js';
@@ -23,14 +23,16 @@ const LABELS = {
   learning: { side: 'right', y: 776, line: 'M1236 776H850L690 678' },
 };
 
-const battery = { id: 'learning', layer: 'battery', part: 'Battery', title: 'Still charging', line: 'What I am learning now.' };
+const battery = { id: 'learning', layer: 'battery', part: 'Battery', title: 'Currently Learning', line: 'Active courses and technologies in progress.' };
 
 const LEVELS = ['built', 'studied', 'learning'];
 
 function Skill({ skill }) {
   return (
     <li className="part" data-level={skill.level}>
-      <span className="part__icon">{skill.icon ? <BrandIcon name={skill.icon} /> : <span className="part__mark" />}</span>
+      <span className="part__icon">
+        <SkillIcon name={skill.icon} />
+      </span>
       <span>
         <strong>{skill.name}</strong>
         <span className="part__where">{skill.where}</span>
@@ -90,7 +92,7 @@ export default function Skills() {
         <h2 id="skills-title" className="display">
           Technical skills
         </h2>
-        <p>My machine, taken apart. Each part stands for a group of skills, and the parts list says where I have used each one.</p>
+        <p>Explore my technical toolkit through an interactive breakdown of the technologies I use to build software.</p>
       </header>
 
       <div ref={stage} className="skills__stage" data-live={ready || undefined} data-picked={current ? '' : undefined}>

@@ -13,7 +13,7 @@ const credential = (name, organisation, url) => ({
   ...(url && { url }),
 });
 
-/** schema.org description of the page. He is a student, so no employer or job is claimed. */
+/** schema.org description of the page. Biswa is a student, so no employer or job is claimed. */
 export function structuredData(site) {
   return {
     '@context': 'https://schema.org',

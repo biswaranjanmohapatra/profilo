@@ -6,11 +6,11 @@
 export const STAGE_FRAME = [950, 900];
 
 export const STAGE_POSES = {
-  'daily-task-manager': [
+  'sde-prep-os': [
     // low in the frame, so the name above stays readable; the devices rise as the page moves
     {
-      laptop: { pos: [-0.75, -3.75, 0], rot: [18, 20, 0], scale: 2.25, lid: 108 },
-      phone: { pos: [3.05, -2.55, 3.2], rot: [87, -6, -18], scale: 2.1 },
+      laptop: { pos: [-1.1, -4.6, 0], rot: [18, 20, 0], scale: 1.75, lid: 108 },
+      phone: { pos: [2.1, -3.35, 3.2], rot: [87, -6, -18], scale: 1.6 },
       screen: 0,
       phoneScreen: 0,
     },
@@ -41,8 +41,8 @@ export const STAGE_POSES = {
   ],
   'unc-itm': [
     {
-      laptop: { pos: [1.55, -4.55, -0.8], rot: [19, -24, 0], scale: 2.1, lid: 107 },
-      phone: { pos: [-2.55, -2.95, 3.2], rot: [88, 6, 16], scale: 2.75 },
+      laptop: { pos: [1.75, -4.8, -0.8], rot: [19, -24, 0], scale: 1.65, lid: 107 },
+      phone: { pos: [-1.6, -3.6, 3.2], rot: [88, 6, 16], scale: 2 },
       screen: 0,
       phoneScreen: 0,
       lamp: 0,

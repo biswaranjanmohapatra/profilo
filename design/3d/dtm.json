@@ -6,8 +6,8 @@
  "paper": "#e6eaed",
  "world": "#aab2bd",
  "screens": [
-  "../../public/images/projects/daily-task-manager-dashboard.webp",
-  "../../public/images/projects/daily-task-manager-mobile-today.webp"
+  "../../public/images/projects/sde-prep-os-dashboard.webp",
+  "../../public/images/projects/sde-prep-os-mobile-today.webp"
  ],
  "laptop": {
   "scale": 2.32,

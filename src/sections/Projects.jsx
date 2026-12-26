@@ -131,6 +131,7 @@ function CaseStudy({ project, side, first, children }) {
             </h3>
             <div className="case__intro">
               <p className="case__subtitle">{project.subtitle}</p>
+              <p className="case__line">{project.line}</p>
               <Links project={project} />
             </div>
           </header>
@@ -150,37 +151,67 @@ function CaseStudy({ project, side, first, children }) {
           </div>
 
           <div className="case__step" data-stop>
-            <h4>What works today</h4>
+            <h4>Currently implemented</h4>
             <ul className="case__features">
               {project.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
-            {project.notYet && (
-              <p className="case__planned">
-                <strong>Planned.</strong> {project.notYet}
-              </p>
+            {project.planned && (
+              <>
+                <h4>Future roadmap</h4>
+                <p>{project.planned}</p>
+              </>
             )}
           </div>
 
           <div className="case__step" data-stop>
             <h4>Under the hood</h4>
-            <dl className="case__layers">
-              {architecture.map(({ part, detail }) => (
-                <div key={part}>
-                  <dt>{part}</dt>
-                  <dd>{detail}</dd>
-                </div>
+            <ol className="case__layers">
+              {architecture.map(({ part, detail, then }) => (
+                <li key={part}>
+                  <strong>{part}</strong>
+                  <span>{detail}</span>
+                  {then && <em>{then}</em>}
+                </li>
               ))}
-            </dl>
-            <h4>How it was built</h4>
-            <p>{project.approach}</p>
+            </ol>
+            <h4>Built with</h4>
             <ul className="case__stack" aria-label="Technology stack">
               {project.stack.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
           </div>
+        </div>
+      </div>
+
+      <div className="case__detail">
+        <div className="case__use">
+          <h4>From start to finish</h4>
+          <ol>
+            {project.workflow.map(({ step, detail }) => (
+              <li key={step}>
+                <strong>{step}</strong>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="case__hard">
+          <h4>Technical challenges</h4>
+          <dl>
+            {project.challenges.map(({ title, text }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="case__mine">
+          <h4>My contribution</h4>
+          <p className="statement">{project.contribution}</p>
         </div>
       </div>
 
@@ -195,19 +226,18 @@ export default function Projects() {
     <>
       <CaseStudy project={planner} side={-1} first>
         <Screens className="screens--planner" project={planner}>
-          <Screen shot={planner.screens[1]} wide />
-          <Screen shot={planner.phone[0]} />
-          <Screen shot={planner.phone[1]} />
-          <Screen shot={planner.screens[2]} wide />
-          <Screen shot={planner.screens[3]} wide />
+          <Screen shot={planner.gallery.wide[0]} wide />
+          <Screen shot={planner.gallery.phone[0]} />
+          <Screen shot={planner.gallery.phone[1]} />
+          <Screen shot={planner.gallery.wide[1]} wide />
         </Screens>
       </CaseStudy>
       <CaseStudy project={college} side={1}>
         <Screens className="screens--college" project={college}>
           <Lamp off={college.phone[0]} on={college.phone[1]} />
-          <Screen shot={college.screens[1]} wide />
-          <Screen shot={college.screens[0]} wide />
-          <Screen shot={college.phone[2]} />
+          <Screen shot={college.gallery.phone[0]} />
+          <Screen shot={college.gallery.phone[1]} />
+          <Screen shot={college.gallery.wide[0]} wide />
         </Screens>
       </CaseStudy>
     </>

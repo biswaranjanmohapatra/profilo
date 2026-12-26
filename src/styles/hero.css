@@ -527,6 +527,26 @@
   }
 }
 
+@media (min-width: 37.5rem) and (max-width: 51.99rem) {
+  .tblock__place {
+    display: none;
+  }
+
+  .tblock > * {
+    padding-inline: 0.5rem;
+  }
+
+  .tblock__social :is(a, button) {
+    width: 2.25rem;
+  }
+}
+
+@media (max-width: 24.99rem) {
+  .tblock__social :is(a, button) {
+    width: 2.375rem;
+  }
+}
+
 /* ----- portrait tablets: the name takes the full width, words and machine share the rest --- */
 @media (min-width: 37.5rem) and (max-aspect-ratio: 1/1) {
   .hero__sheet {

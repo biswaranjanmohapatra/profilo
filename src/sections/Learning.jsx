@@ -23,9 +23,9 @@ export default function Learning() {
         <span className="battery__charge" aria-hidden="true" />
         <header className="learning__head">
           <h2 id="learning-title" className="display">
-            Still charging
+            Currently learning
           </h2>
-          <p>What I am learning now. I am working on these subjects. I do not claim to have mastered them.</p>
+          <p>Active courses and technologies in progress. The battery is filling, and it is not full yet.</p>
         </header>
         <ul className="learning__topics statement">
           {currentLearning.map(({ topic, detail }) => (
