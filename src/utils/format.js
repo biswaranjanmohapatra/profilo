@@ -1,6 +1,6 @@
 const long = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const number = new Intl.NumberFormat('en-IN');
+const number = new Intl.NumberFormat('en-GB');
 
 export const formatDate = (iso) => long.format(new Date(iso));
 export const formatShortDate = (iso) => short.format(new Date(iso));

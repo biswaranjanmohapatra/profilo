@@ -20,5 +20,5 @@ export default [
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]', argsIgnorePattern: '^_' }],
     },
   },
-  { files: ['scripts/**', 'tests/**', '*.config.js', 'design/**'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
+  { files: ['api/**', 'scripts/**', 'tests/**', '*.config.js', 'design/**'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 ];

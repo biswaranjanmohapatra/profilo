@@ -1,4 +1,5 @@
 /* Personal information, links and navigation. Change it here and the whole site follows. */
+import { codingProfiles } from './codingProfiles.js';
 
 export const profile = {
   name: 'Biswa Ranjan Mohapatra',
@@ -14,11 +15,11 @@ export const profile = {
 };
 
 export const links = {
-  github: 'https://github.com/biswaranjanmohapatra',
+  github: codingProfiles.github.url,
   linkedin: 'https://www.linkedin.com/in/biswa-ranjan-mohapatra-726417382/',
-  leetcode: 'https://leetcode.com/u/biswa_ranjan_mohapatra_10/',
-  codeforces: 'https://codeforces.com/profile/Biswa_Ranjan',
-  codechef: 'https://www.codechef.com/users/biswa_ranjan_7',
+  leetcode: codingProfiles.leetcode.url,
+  codeforces: codingProfiles.codeforces.url,
+  codechef: codingProfiles.codechef.url,
   repository: 'https://github.com/biswaranjanmohapatra/profilo',
 };
 

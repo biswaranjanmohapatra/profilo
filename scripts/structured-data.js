@@ -36,7 +36,7 @@ export function structuredData(site) {
         ...certificates.map((c) => credential(c.title, c.program, c.verificationUrl)),
         credential(careerPathBadge.title, careerPathBadge.issuer, careerPathBadge.verificationUrl),
       ],
-      sameAs: [links.github, links.linkedin, links.leetcode, credlyProfile],
+      sameAs: [links.github, links.linkedin, links.leetcode, links.codeforces, links.codechef, credlyProfile],
     },
   };
 }

@@ -1,9 +1,11 @@
 /*
- * Live figures from the public GitHub API. There is no token here on purpose: anything in this
- * file reaches the visitor's browser. Anonymous visitors get 60 requests an hour, so answers are
- * kept for an hour, and after a refusal GitHub is left alone until it says we may ask again.
+ * Figures from the public GitHub API. `summarise` is used by api/coding.js and by the browser.
+ * `loadGithub` is the browser's way around a server that does not answer. There is no token here on
+ * purpose: anything in this file reaches the visitor's browser. Anonymous visitors get 60 requests
+ * an hour, so answers are kept for an hour, and after a refusal GitHub is left alone until it says
+ * we may ask again.
  */
-const API = 'https://api.github.com';
+export const GITHUB_API = 'https://api.github.com';
 const KEY = 'brm-github-v1';
 const HOUR = 60 * 60 * 1000;
 
@@ -60,7 +62,7 @@ function writeCache(value) {
 }
 
 async function get(path) {
-  const response = await fetch(API + path, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(8000) });
+  const response = await fetch(GITHUB_API + path, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(8000) });
   if (response.ok) return response.json();
   const error = new Error(`GitHub answered ${response.status}`);
   if (response.status === 403 || response.status === 429) error.retryAt = Number(response.headers.get('x-ratelimit-reset')) * 1000 || Date.now() + HOUR;

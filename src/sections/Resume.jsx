@@ -3,11 +3,13 @@ import { Download, Mail, Printer } from 'lucide-react';
 import { gsap, MOTION, useGSAP } from '../animations/gsap.js';
 import { careerPathBadge, certificates, PROGRAM } from '../data/certificates.js';
 import { education } from '../data/education.js';
-import { leetcode } from '../data/leetcode.js';
+import { codingProfiles } from '../data/codingProfiles.js';
 import { profile, resume, socials } from '../data/profile.js';
 import { majorProjects, moreProjects } from '../data/projects.js';
 import { skillGroups } from '../data/skills.js';
 import { formatDate } from '../utils/format.js';
+
+const { leetcode } = codingProfiles;
 
 const request = `mailto:${profile.email}?subject=${encodeURIComponent('Your full résumé')}&body=${encodeURIComponent('Hello Biswa,\n\nPlease send me your full résumé as a PDF.\n')}`;
 
@@ -107,7 +109,7 @@ function Sheet() {
 
       <Block title="Coding">
         <p>
-          {leetcode.solved} LeetCode problems solved, {leetcode.languages[0].solved} of them in {leetcode.languages[0].name} ({formatDate(leetcode.takenOn)}).
+          {leetcode.figures.solved} LeetCode problems solved, {leetcode.figures.languages[0].solved} of them in {leetcode.figures.languages[0].name} ({formatDate(leetcode.checkedOn)}).
         </p>
       </Block>
     </article>

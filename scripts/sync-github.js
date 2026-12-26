@@ -4,8 +4,10 @@
  * calendar. Works without a token; set GITHUB_TOKEN if you run it more than 60 times an hour.
  */
 import { readFile, writeFile } from 'node:fs/promises';
-import { githubUser } from '../src/data/github.js';
+import { codingProfiles } from '../src/data/codingProfiles.js';
 import { summarise } from '../src/services/github.js';
+
+const githubUser = codingProfiles.github.username;
 
 const DAY = 24 * 60 * 60 * 1000;
 

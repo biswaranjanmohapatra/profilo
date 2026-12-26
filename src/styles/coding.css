@@ -1,37 +1,659 @@
-/* ===== github ========================================================================== */
-.github {
+/* ===== beyond the code: a logic board =================================================== */
+.board {
+  /* contribution levels, dark to bright */
   --l0: #262a32;
   --l1: #2f55d4;
   --l2: #5d80ff;
   --l3: #9db2ff;
   --l4: #e6ebff;
+  /* one hue for difficulty: the brighter, the harder */
+  --easy: #4a6bf0;
+  --medium: #9db2ff;
+  --hard: #f3f5f8;
   padding: var(--section-y) var(--gutter);
   overflow: clip;
 }
 
-[data-theme='light'] .github {
-  --l0: #e1e6eb;
-  --l1: #9fb3ff;
-  --l2: #6a88ff;
-  --l3: #1a3fd6;
-  --l4: #0b1f7a;
+.board__head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 5vw, 6rem);
 }
 
-.github__title {
-  max-width: 16.5em;
-  font-size: clamp(2.25rem, 5.5vw, 6.75rem);
+.board__head h2 {
+  font-size: var(--step-4);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
-.github h3,
-.solved h3 {
+.board__head p {
+  max-width: 34em;
+}
+
+.board__sub {
+  margin-bottom: 0.5rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.board__sheet {
+  --lane: clamp(3.5rem, 5vw, 7rem);
+  position: relative;
+  display: grid;
+  grid-template: 'leetcode core codeforces' auto 'leetcode core codechef' 1fr 'github github github' auto / minmax(0, 1fr) clamp(16rem, 19.5vw, 24rem) minmax(0, 1fr);
+  gap: 2.5rem var(--lane);
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+.traces {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: rgb(243 245 248 / 0.42);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.traces__signal {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 26 4000;
+  stroke-dashoffset: 26;
+}
+
+/* ----- chips: both kinds have legs, and --seat lifts them off the board before they land ---- */
+.chip,
+.core__chip {
+  --seat: 0;
+  --lean-x: 0;
+  --lean-y: 0;
+  position: relative;
+  transform: perspective(75rem) translateY(calc(var(--seat) * -4rem)) translateZ(calc(var(--seat) * 9rem)) rotateX(calc(var(--seat) * 24deg + var(--lean-y) * -3deg)) rotateY(calc(var(--lean-x) * 3deg));
+  transition: transform 0.25s var(--ease-out-quint);
+  box-shadow: 0 1.5rem 2.5rem -1.25rem rgb(6 14 66 / 0.75);
+}
+
+:is(.chip, .core__chip)::before,
+:is(.chip, .core__chip)::after {
+  position: absolute;
+  inset-block: 1.5rem;
+  left: -0.5rem;
+  width: 0.5rem;
+  background: repeating-linear-gradient(#cdd5e6 0 0.375rem, transparent 0.375rem 1.125rem);
+  content: '';
+}
+
+:is(.chip, .core__chip)::after {
+  right: -0.5rem;
+  left: auto;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 1.9vw, 2.25rem);
+}
+
+.chip[data-platform='leetcode'] {
+  grid-area: leetcode;
+}
+
+.chip[data-platform='codeforces'] {
+  grid-area: codeforces;
+}
+
+.chip[data-platform='codechef'] {
+  grid-area: codechef;
+}
+
+.chip[data-platform='github'] {
+  grid-area: github;
+}
+
+.chip__head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.chip__head h3 {
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.chip__head .mono {
+  margin-top: 0.3rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.chip h4 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.chip__contests {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.chip__foot {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.chip__source {
+  max-width: 36rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* fresh figures are on their way */
+.chip[data-status='loading'] .chip__source::before {
+  display: block;
+  width: 6rem;
+  height: 2px;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(90deg, var(--rule) 40%, var(--fg) 50%, var(--rule) 60%) 0 0 / 300% 100%;
+  animation: reading 1.1s linear infinite;
+  content: '';
+}
+
+@keyframes reading {
+  from {
+    background-position: 100% 0;
+  }
+}
+
+/* ----- logo on a keycap: front, side and underside ----------------------------------------- */
+.logokey {
+  --cap: 3.75rem;
+  --depth: 1.15rem;
+  flex: none;
+  width: var(--cap);
+  height: var(--cap);
+  margin: 0.2rem 0.5rem 0.4rem 0.1rem;
+  perspective: 22rem;
+}
+
+.logokey__cap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(24deg) rotateY(-26deg);
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--ease-out-quint);
+}
+
+.logokey__cap > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.logokey__face {
+  inset: 0;
+  background: #f7f8fa;
+  color: var(--brand);
+  transform: translateZ(calc(var(--depth) / 2));
+}
+
+.logokey__face svg {
+  width: 58%;
+  height: 58%;
+}
+
+.logokey__side {
+  top: 0;
+  left: calc(100% - var(--depth) / 2);
+  width: var(--depth);
+  height: 100%;
+  background: #aab3c2;
+  transform: rotateY(90deg);
+}
+
+.logokey__under {
+  bottom: calc(var(--depth) / -2);
+  left: 0;
+  width: 100%;
+  height: var(--depth);
+  background: #7f8999;
+  transform: rotateX(-90deg);
+}
+
+.logokey[data-brand='leetcode'] {
+  --brand: #b86a00;
+}
+
+.logokey[data-brand='codeforces'] {
+  --brand: #1f8acb;
+}
+
+.logokey[data-brand='codechef'] {
+  --brand: #5b4638;
+}
+
+.logokey[data-brand='github'] {
+  --brand: #181717;
+}
+
+@media (hover: hover) {
+  .chip:hover .logokey__cap {
+    transform: rotateX(0) rotateY(0) translateZ(0.5rem);
+  }
+}
+
+/* ----- figures ------------------------------------------------------------------------------ */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1.1rem 1.5rem;
+}
+
+.facts dt {
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.facts dd .muted {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1.75rem 2rem;
+}
+
+.dial {
+  position: relative;
+  width: min(100%, 23rem);
+  justify-self: center;
+}
+
+.dial svg {
+  display: block;
+  width: 100%;
+  rotate: -90deg;
+}
+
+.dial circle {
+  fill: none;
+  stroke-width: 13;
+}
+
+.dial__sweep {
+  stroke: #fff;
+  stroke-dasharray: 100 100;
+}
+
+.dial__part[data-part='easy'] {
+  stroke: var(--easy);
+}
+
+.dial__part[data-part='medium'] {
+  stroke: var(--medium);
+}
+
+.dial__part[data-part='hard'] {
+  stroke: var(--hard);
+}
+
+.dial__total {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.dial__total .display {
+  font-size: 6.5rem;
+  line-height: 0.78;
+}
+
+.bars dl {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.bars dl > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  align-items: center;
+  line-height: 1.3;
+}
+
+.split .bars dl > div,
+.chip[data-platform='codeforces'] .bars dl > div {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+}
+
+.bars dt {
+  font-size: 1rem;
+}
+
+.bars dd {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-right: 2.75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars__bar {
+  flex: none;
+  height: 0.75rem;
+  border-radius: 0 2px 2px 0;
+  background: var(--medium);
+  transform-origin: left;
+}
+
+.bars__bar[data-part='easy'] {
+  background: var(--easy);
+}
+
+.bars__bar[data-part='hard'] {
+  background: var(--hard);
+}
+
+.bars > .muted {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.rating svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.rating__base {
+  stroke: var(--rule);
+}
+
+.rating__line {
+  fill: none;
+  stroke: var(--medium);
+  stroke-width: 2;
+}
+
+.rating circle {
+  fill: var(--medium);
+}
+
+.rating figcaption {
+  margin-top: 0.5rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+/* an axis that waits for its first point */
+.rating--empty {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 2px solid var(--fg-2);
+  border-left: 2px solid var(--fg-2);
+  background: repeating-linear-gradient(transparent 0 1.6rem, var(--rule) 1.6rem calc(1.6rem + 1px));
+  font-size: 1rem;
+  line-height: 1.6rem;
+}
+
+.rating--empty p {
+  width: fit-content;
+  max-width: 24rem;
+  background: var(--bg);
+}
+
+.chip .badges {
+  display: grid;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.heat__grid {
+  display: flex;
+  gap: 2px;
+}
+
+.heat__grid span {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 2px;
+}
+
+.heat__grid i {
+  aspect-ratio: 1;
+  background: var(--l0);
+}
+
+.heat__grid i[data-l='1'] {
+  background: var(--l1);
+}
+
+.heat__grid i[data-l='2'] {
+  background: var(--l2);
+}
+
+.heat__grid i[data-l='3'] {
+  background: var(--l3);
+}
+
+.heat__grid i[data-l='4'] {
+  background: var(--l4);
+}
+
+.heat figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  margin-top: 0.6rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+/* ----- the core ----------------------------------------------------------------------------- */
+.core {
+  grid-area: core;
+  align-self: center;
+}
+
+.core__chip {
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: #f3f5f8;
+  color: #12141a;
+}
+
+.core__number {
+  display: block;
+  color: #1a3fd6;
+  font-size: clamp(6rem, 11vw, 12rem);
+  line-height: 0.8;
+}
+
+.core__label {
+  margin-top: 1rem;
   font-size: var(--step-1);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
+.core__bar {
+  display: flex;
+  gap: 2px;
+  height: 0.75rem;
+  margin-block: 1.5rem 0.9rem;
+}
+
+.core__bar span,
+.core__split li::before {
+  background: var(--share);
+}
+
+.core [data-platform='leetcode'] {
+  --share: #d9480f;
+}
+
+.core [data-platform='codeforces'] {
+  --share: #1a3fd6;
+}
+
+.core [data-platform='codechef'] {
+  --share: #8a6a00;
+}
+
+.core__split li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.core__split li::before {
+  width: 0.75rem;
+  height: 0.75rem;
+  content: '';
+}
+
+.core__split strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.core__facts {
+  margin-top: 1.75rem;
+}
+
+.core__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.core__facts dd {
+  font-size: var(--step-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.core__note {
+  margin-top: 1rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ----- the board on smaller screens: the core comes first, wires need room ------------------- */
+@media (max-width: 71.99rem) {
+  .board__sheet {
+    grid-template: 'core core' auto 'leetcode codeforces' auto 'leetcode codechef' 1fr 'github github' auto / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .core {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    align-self: auto;
+    gap: 0 2.5rem;
+  }
+
+  .core__chip {
+    grid-row: span 2;
+  }
+
+  .core__facts {
+    margin-top: 0;
+  }
+
+  .dial .display {
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 53.99rem) {
+  .board__head,
+  .board__sheet,
+  .core {
+    grid-template: none;
+  }
+
+  .board__sheet > *,
+  .core > * {
+    grid-area: auto !important;
+  }
+
+  .core__facts {
+    margin-top: 1.5rem;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 37.49rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chip__head {
+    gap: 0.9rem;
+  }
+
+  .chip__head .mono {
+    font-size: 0.8125rem;
+  }
+
+  .bars dl > div {
+    grid-template-columns: 9.25rem minmax(0, 1fr);
+  }
+
+  .chip__foot .btn {
+    justify-self: stretch;
+  }
+}
+
+/* ===== github =============================================================================== */
 .calendar {
-  margin-top: clamp(4rem, 7vw, 7rem);
+  margin-top: 4.5rem;
 }
 
 .calendar__keys {
@@ -164,7 +786,7 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 3rem clamp(3rem, 7vw, 8rem);
-  margin-top: clamp(4rem, 7vw, 7rem);
+  margin-block: 3.5rem 1rem;
 }
 
 /* a file listing: the row you point at is selected */
@@ -264,18 +886,8 @@
   margin-top: 0.9rem;
 }
 
-.github__more h3:not(:first-child) {
+.github__more h4:not(:first-child) {
   margin-top: 2.5rem;
-}
-
-.github__more .btn {
-  margin-top: 2.25rem;
-}
-
-.github__status {
-  margin-top: 1rem;
-  color: var(--fg-2);
-  font-size: 0.9375rem;
 }
 
 @media (max-width: 61.99rem) {
@@ -309,188 +921,5 @@
   .langkeys__key {
     width: 2.75rem;
     height: 2.75rem;
-  }
-}
-
-/* ===== leetcode ======================================================================== */
-.solved {
-  /* the number is as wide as the page, unless that would make it taller than the window */
-  --size: min(calc((100vw - 2 * var(--gutter)) / 1.54), 116svh);
-  padding: var(--section-y) var(--gutter);
-  overflow: clip;
-}
-
-.solved__title {
-  display: block;
-  font-size: var(--step-3);
-}
-
-.solved__number {
-  --done: 1;
-  display: block;
-  width: calc(var(--size) * 1.53);
-  margin-top: clamp(1.5rem, 3vw, 3rem);
-  font-size: var(--size);
-  line-height: 0.76;
-  letter-spacing: -0.012em;
-  color: transparent;
-  background: linear-gradient(
-      90deg,
-      #f3f5f8 calc(var(--easy) * var(--done)),
-      #9db2ff calc(var(--easy) * var(--done)) calc(var(--medium) * var(--done)),
-      #ff7a52 calc(var(--medium) * var(--done)) calc(100% * var(--done)),
-      #3a5be0 calc(100% * var(--done))
-    )
-    text;
-}
-
-/* each label sits under its own share of the number */
-.solved__split {
-  display: grid;
-  width: calc(var(--size) * 1.53);
-  margin-top: 1.1rem;
-  font-size: var(--step-1);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.solved__split li::before {
-  display: block;
-  height: 0.5rem;
-  margin-bottom: 0.6rem;
-  background: #f3f5f8;
-  content: '';
-}
-
-.solved__split [data-level='medium']::before {
-  background: #9db2ff;
-}
-
-.solved__split [data-level='hard']::before {
-  background: #ff7a52;
-}
-
-.solved__split li + li::before {
-  margin-left: 2px;
-}
-
-.solved__split li:last-child {
-  position: relative;
-}
-
-.solved__split li:last-child span {
-  position: absolute;
-  right: 0;
-}
-
-.solved__split strong {
-  font-weight: 800;
-}
-
-.solved__more {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 3.5rem clamp(3rem, 7vw, 8rem);
-  margin-top: clamp(4rem, 8vw, 8rem);
-}
-
-.solved__more > :first-child {
-  grid-area: 1 / 2;
-}
-
-.solved__side {
-  grid-area: 1 / 1;
-}
-
-.topics {
-  display: grid;
-  gap: 0.6rem;
-  margin-block: 1.4rem 1.25rem;
-}
-
-.topics > div {
-  display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  align-items: center;
-}
-
-.topics dt {
-  line-height: 1.2;
-}
-
-.topics dd {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding-right: 2.75rem;
-  font-weight: 650;
-}
-
-.topics__bar {
-  flex: none;
-  height: 0.8rem;
-  border-radius: 0 2px 2px 0;
-  background: #f3f5f8;
-  transform-origin: left;
-}
-
-.solved__interests {
-  max-width: 24em;
-  font-size: var(--step-2);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-}
-
-.solved__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3.5rem;
-  margin-block: 2.5rem;
-}
-
-.solved__facts dt {
-  color: var(--fg-2);
-}
-
-.solved__facts dd {
-  font-size: var(--step-1);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.solved__facts .muted {
-  font-weight: 450;
-}
-
-.solved__side .btn + p {
-  max-width: 34rem;
-  margin-top: 1rem;
-  font-size: 0.9375rem;
-}
-
-@media (max-width: 61.99rem) {
-  .solved__more {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .solved__more > :first-child,
-  .solved__side {
-    grid-area: auto;
-  }
-}
-
-@media (max-width: 37.49rem) {
-  .solved__split {
-    font-size: 1.0625rem;
-  }
-
-  .topics > div {
-    grid-template-columns: 9.25rem minmax(0, 1fr);
-  }
-
-  .topics dt {
-    font-size: 1rem;
   }
 }
