@@ -404,12 +404,20 @@
 }
 
 @media (min-width: 24rem) and (max-width: 61.99rem) {
+  /* side by side, each as wide as its words need */
   .viewer__actions {
-    grid-template-columns: 1fr 1fr;
+    display: flex;
   }
 
   .viewer__actions .btn {
-    padding-inline: 0.6rem;
+    flex: 1 1 auto;
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (min-width: 24rem) and (max-width: 29.99rem) {
+  .viewer__actions .btn {
+    font-size: 0.9375rem;
   }
 }
 

@@ -210,6 +210,15 @@ check('certificates: the viewer moves, zooms and works on a phone', async (brows
   assert.equal(await title(), certificates[0].title);
   await viewer.getByRole('button', { name: 'Previous certificate' }).tap();
   assert.equal(await title(), certificates.at(-1).title);
+  const inside = () => viewer.evaluate((el) => {
+    const edge = el.querySelector('.viewer__facts').getBoundingClientRect().right;
+    return [...el.querySelectorAll('.viewer__details :is(a, button)')].every((control) => control.getBoundingClientRect().right <= edge + 0.5);
+  });
+  for (const wide of [360, 384, 390, 430]) {
+    await page.setViewportSize({ width: wide, height: 844 });
+    assert.ok(await inside(), `a control reaches past the margin at ${wide} px`);
+  }
+  await page.setViewportSize(PHONE.viewport);
   const width = () => viewer.locator('img').evaluate((img) => img.getBoundingClientRect().width);
   const before = await width();
   await viewer.getByRole('button', { name: 'Zoom in' }).tap();
