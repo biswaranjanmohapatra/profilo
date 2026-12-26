@@ -1,29 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, useTexture } from '@react-three/drei';
-import {
-  AlwaysStencilFunc,
-  CanvasTexture,
-  DoubleSide,
-  EqualStencilFunc,
-  Euler,
-  MathUtils,
-  Matrix4,
-  NeutralToneMapping,
-  PCFShadowMap,
-  Quaternion,
-  ReplaceStencilOp,
-  SRGBColorSpace,
-  Vector3,
-} from 'three';
+import { Euler, MathUtils, Matrix4, NeutralToneMapping, PCFShadowMap, Quaternion, SRGBColorSpace, Vector3 } from 'three';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { useTheme } from '../hooks/useTheme.js';
 import Case from './Case.jsx';
 import { keyIndex, KEY_CODES, LOOSE_KEYS } from './keyboard.js';
-import { letterEdge, letterFill, measureLetters } from './letters.js';
 import { useMachineMaterials } from './materials.js';
 import Part from './Part.jsx';
-import { cameraDistance, FOV, PHONE, rad, WIDE } from './poses.js';
+import { cameraDistance, FOV, HERO as pose, rad } from './poses.js';
 import Ready from './Ready.jsx';
 import Studio from './Studio.jsx';
 import { useEditorTexture } from './useEditorTexture.js';
@@ -32,30 +17,20 @@ const MODEL = '/models/laptop.glb';
 const euler = (deg) => new Euler(rad(deg[0]), rad(deg[1]), rad(deg[2]));
 const { clamp, damp, smoothstep } = MathUtils;
 
-/** Reads the frame the CSS gives the machine, so camera and lettering follow the page at every size. */
+/** Reads the frame the CSS gives the machine, so the live scene lands exactly on the picture. */
 function useSheet(host) {
   const size = useThree((s) => s.size);
   const [sheet, setSheet] = useState(null);
   useLayoutEffect(() => {
-    const art = host.current?.querySelector('.hero__art');
-    const still = art?.querySelector('.hero__still');
-    if (!art || !still) return;
-    const frame = art.getBoundingClientRect();
+    const still = host.current?.querySelector('.hero__still');
+    if (!still) return;
     const css = getComputedStyle(still);
-    setSheet({
-      w: frame.width,
-      h: frame.height,
-      bx: parseFloat(css.left),
-      by: parseFloat(css.top),
-      bw: parseFloat(css.width),
-      bh: parseFloat(css.height),
-      letters: measureLetters(art, frame),
-    });
+    setSheet({ w: size.width, h: size.height, bx: parseFloat(css.left), by: parseFloat(css.top), bw: parseFloat(css.width), bh: parseFloat(css.height) });
   }, [host, size.width, size.height]);
   return sheet;
 }
 
-function Camera({ sheet, pose }) {
+function Camera({ sheet }) {
   const camera = useThree((s) => s.camera);
   useLayoutEffect(() => {
     const z = cameraDistance(pose.view);
@@ -64,62 +39,13 @@ function Camera({ sheet, pose }) {
     camera.near = z * 0.3;
     camera.far = z * 2;
     camera.position.set(0, 0, z);
-    // the canvas shows more (or less) than the frame the machine was composed in
+    // the canvas shows more than the frame the machine was composed in
     camera.setViewOffset(sheet.bw, sheet.bh, -sheet.bx, -sheet.by, sheet.w, sheet.h);
-  }, [camera, sheet, pose]);
+  }, [camera, sheet]);
   return null;
 }
 
-/** The name, in the same places as on the page: its first part through the display, its last in front of everything. */
-function Letters({ sheet, pose, theme }) {
-  const z = cameraDistance(pose.view);
-  const unit = pose.view[0] / 100 / sheet.bw;
-  const place = (line, depth) => {
-    const f = unit * (1 - depth / z);
-    const s = (line.width / 1000) * f;
-    return {
-      position: [(line.left - sheet.bx - sheet.bw / 2) * f, -(line.top - sheet.by - sheet.bh / 2) * f, depth],
-      scale: [s, -s, s],
-    };
-  };
-  const edge = pose === PHONE ? 1.4 : 2.1;
-  const ink = theme === 'light' ? '#1a3fd6' : '#f3f5f8';
-  const through = { transparent: true, depthTest: false, depthWrite: false, toneMapped: false, side: DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: EqualStencilFunc };
-  return (
-    <>
-      {sheet.letters.back.map((line) => (
-        <group key={line.id} {...place(line, 0)}>
-          <mesh geometry={letterFill(line.id)} renderOrder={10}>
-            <meshBasicMaterial color="#2f59ff" opacity={pose === PHONE ? 0.8 : 0.66} {...through} />
-          </mesh>
-          <mesh geometry={letterEdge(line.id, (edge / line.width) * 1000)} renderOrder={11}>
-            <meshBasicMaterial color="#dfe6ff" {...through} />
-          </mesh>
-        </group>
-      ))}
-      {sheet.letters.front.map((line) => (
-        <group key={line.id} {...place(line, pose.letterZ)}>
-          <mesh geometry={letterFill(line.id)} renderOrder={6}>
-            <meshBasicMaterial color={ink} toneMapped={false} side={DoubleSide} stencilWrite stencilRef={2} stencilFunc={AlwaysStencilFunc} stencilZPass={ReplaceStencilOp} />
-          </mesh>
-        </group>
-      ))}
-    </>
-  );
-}
-
-/** Blurred square: the shadow a floating key leaves on the surname right behind it. */
-function softSquare() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d');
-  g.filter = 'blur(13px)';
-  g.fillStyle = '#04081c';
-  g.fillRect(38, 38, 52, 52);
-  return new CanvasTexture(c);
-}
-
-function PageShadow({ pose }) {
+function PageShadow() {
   const map = useTexture(pose.shadow);
   map.colorSpace = SRGBColorSpace;
   return (
@@ -130,14 +56,13 @@ function PageShadow({ pose }) {
   );
 }
 
-function Machine({ host, pose, sheet, running }) {
+function Machine({ host, sheet, running }) {
   const { nodes } = useGLTF(MODEL, false, true);
   const press = useMemo(() => new Float32Array(KEY_CODES.length), []);
   const get = useMachineMaterials({ press });
   const body = useRef(null);
+  const lid = useRef(null);
   const loose = useRef([]);
-  const shades = useRef([]);
-  const shade = useMemo(softSquare, []);
 
   const sim = useMemo(() => {
     const float = LOOSE_KEYS.map((code, i) => ({
@@ -152,7 +77,7 @@ function Machine({ host, pose, sheet, running }) {
       socket: new Matrix4().compose(nodes[`lift_${code}`].position, nodes[`lift_${code}`].quaternion, nodes[`lift_${code}`].scale),
     }));
     return { float, held: new Float32Array(KEY_CODES.length), clock: 0, px: 0, py: 0, tx: 0, ty: 0, mx: 99, my: 99, near: 0 };
-  }, [pose, nodes]);
+  }, [nodes]);
 
   const hit = useRef(null);
   useEffect(() => {
@@ -168,7 +93,7 @@ function Machine({ host, pose, sheet, running }) {
         sim.held[i] = hold;
       }
     };
-  }, [sim, pose]);
+  }, [sim]);
 
   const texture = useEditorTexture(running, (code) => code && hit.current(code, 0.07));
   get('screen').emissiveMap = texture;
@@ -181,9 +106,9 @@ function Machine({ host, pose, sheet, running }) {
       if (i !== undefined) sim.held[i] = 0;
     };
     const move = (e) => {
-      const art = host.current?.querySelector('.hero__art');
-      if (!art || e.pointerType === 'touch') return;
-      const box = art.getBoundingClientRect();
+      const space = host.current?.querySelector('.hero__space');
+      if (!space || e.pointerType === 'touch') return;
+      const box = space.getBoundingClientRect();
       sim.tx = clamp(((e.clientX - box.left) / box.width) * 2 - 1, -1, 1);
       sim.ty = clamp(((e.clientY - box.top) / box.height) * 2 - 1, -1, 1);
       const unit = pose.view[0] / 100 / sheet.bw;
@@ -199,9 +124,9 @@ function Machine({ host, pose, sheet, running }) {
       window.removeEventListener('keyup', up);
       window.removeEventListener('pointermove', move);
     };
-  }, [host, pose, sheet, sim]);
+  }, [host, sheet, sim]);
 
-  const tmp = useMemo(() => ({ home: new Matrix4(), pos: new Vector3(), quat: new Quaternion(), scale: new Vector3(), q: new Quaternion(), axis: new Vector3(0.4, 0.2, 1).normalize(), e: euler(pose.rot) }), [pose]);
+  const tmp = useMemo(() => ({ home: new Matrix4(), pos: new Vector3(), quat: new Quaternion(), scale: new Vector3(), q: new Quaternion(), axis: new Vector3(0.4, 0.2, 1).normalize(), e: euler(pose.rot) }), []);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -221,6 +146,8 @@ function Machine({ host, pose, sheet, running }) {
     sim.py = damp(sim.py, sim.ty, 3.2, dt);
     const lean = 1 - out;
     body.current.rotation.set(tmp.e.x + rad(sim.py * 2.6 * lean + out * 9), tmp.e.y + rad(sim.px * 3.6 * lean - out * 12), tmp.e.z + rad(-out * 3));
+    // and its lid comes down behind the reader
+    lid.current.rotation.x = -rad(pose.lid * (1 - 0.72 * smoothstep(out, 0.35, 1)));
     body.current.updateMatrixWorld();
 
     // loose keys: float, dodge the pointer, and click back into place while leaving
@@ -254,14 +181,6 @@ function Machine({ host, pose, sheet, running }) {
         .premultiply(tmp.q.setFromAxisAngle(tmp.axis, k.spin + Math.sin(sim.clock * 0.7 + k.phase) * 0.05))
         .slerp(tmp.quat, home);
 
-      const spot = shades.current[i];
-      if (spot) {
-        const gap = mesh.position.z - pose.letterZ;
-        const f = (z - pose.letterZ) / (z - mesh.position.z);
-        spot.position.set(mesh.position.x * f + gap * 0.022, mesh.position.y * f - gap * 0.034, pose.letterZ + 0.02);
-        spot.rotation.z = mesh.rotation.z;
-        spot.material.opacity = gap > 0 ? 0.34 * (1 - home) : 0;
-      }
     });
   });
 
@@ -271,7 +190,7 @@ function Machine({ host, pose, sheet, running }) {
       <group ref={body} position={pose.pos} rotation={tmp.e} scale={pose.scale}>
         <Case nodes={nodes} get={get} />
         <Part node={nodes.keys} material={get('keys')} castShadow receiveShadow />
-        <group position={nodes.lid.position} rotation-x={-rad(pose.lid)}>
+        <group ref={lid} position={nodes.lid.position} rotation-x={-rad(pose.lid)}>
           <Part node={nodes.hinge} material={get('rubber')} />
           <Part node={nodes.lidshell} material={get('alu')} castShadow />
           <Part node={nodes.lidglass} material={get('glass')} />
@@ -282,36 +201,25 @@ function Machine({ host, pose, sheet, running }) {
       {LOOSE_KEYS.map((code, i) => (
         <mesh key={code} ref={(el) => (loose.current[i] = el)} geometry={lift(code).geometry} scale={lift(code).scale.x * pose.scale} material={get('lift')} castShadow receiveShadow />
       ))}
-      {LOOSE_KEYS.map((code, i) =>
-        pose.keys[code].pos[2] > pose.letterZ ? (
-          <mesh key={code} ref={(el) => (shades.current[i] = el)} scale={0.58 * pose.scale} renderOrder={7}>
-            <planeGeometry />
-            <meshBasicMaterial map={shade} transparent depthWrite={false} toneMapped={false} stencilWrite stencilRef={2} stencilFunc={EqualStencilFunc} />
-          </mesh>
-        ) : null,
-      )}
     </>
   );
 }
 
-function Scene({ host, running, onReady }) {
+function Scene({ host, running, phone, onReady }) {
   const sheet = useSheet(host);
   const { theme } = useTheme();
-  const pose = useMediaQuery('(max-width: 37.49rem)') ? PHONE : WIDE;
   if (!sheet) return null;
   return (
     <>
-      <Camera sheet={sheet} pose={pose} />
+      <Camera sheet={sheet} />
       <Studio
         target={pose.pos}
-        scale={pose === PHONE ? 0.55 : 1}
-        shadowSize={pose === PHONE ? 1024 : 2048}
+        shadowSize={phone ? 1024 : 2048}
         room={theme === 'light' ? '#8f969f' : '#1d2230'}
         paper={theme === 'light' ? '#edf0f2' : '#1a3fd6'}
       />
-      <PageShadow pose={pose} />
-      <Letters sheet={sheet} pose={pose} theme={theme} />
-      <Machine key={pose.shadow} host={host} pose={pose} sheet={sheet} running={running} />
+      <PageShadow />
+      <Machine host={host} sheet={sheet} running={running} />
       <Ready onReady={onReady} />
     </>
   );
@@ -323,14 +231,14 @@ export default function Workstation({ host, running, visible, onReady }) {
     <div className="hero__canvas">
       <Canvas
         dpr={[1, phone ? 2 : 1.75]}
-        gl={{ antialias: true, alpha: true, stencil: true, powerPreference: 'high-performance', toneMapping: NeutralToneMapping }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: NeutralToneMapping }}
         shadows={{ type: PCFShadowMap }}
         camera={{ manual: true, fov: FOV }}
         frameloop={visible ? 'always' : 'never'}
         resize={{ scroll: false, debounce: 80 }}
         style={{ pointerEvents: 'none' }}
       >
-        <Scene host={host} running={running} onReady={onReady} />
+        <Scene host={host} running={running} phone={phone} onReady={onReady} />
       </Canvas>
     </div>
   );

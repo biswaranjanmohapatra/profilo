@@ -6,8 +6,7 @@ export const profile = {
   title: 'Software Engineer | Frontend Developer | MCA Student',
   roles: ['Software Engineer', 'Frontend Developer', 'MCA Student', 'Problem Solver'],
   greeting: "Hello, I'm",
-  intro:
-    "I'm an MCA student and aspiring software engineer passionate about building responsive, interactive, and user-friendly digital experiences. I enjoy solving algorithmic problems, developing web applications, and exploring modern technologies.",
+  intro: 'MCA student and software developer focused on frontend engineering, data structures and algorithms, and building practical web applications.',
   location: 'Bhubaneswar, Odisha, India',
   status: 'Open to opportunities',
   email: 'biswaranjanmohapatra371@gmail.com',
@@ -18,6 +17,8 @@ export const links = {
   github: 'https://github.com/biswaranjanmohapatra',
   linkedin: 'https://www.linkedin.com/in/biswa-ranjan-mohapatra-726417382/',
   leetcode: 'https://leetcode.com/u/biswa_ranjan_mohapatra_10/',
+  codeforces: 'https://codeforces.com/profile/Biswa_Ranjan',
+  codechef: 'https://www.codechef.com/users/biswa_ranjan_7',
   repository: 'https://github.com/biswaranjanmohapatra/profilo',
 };
 
@@ -25,6 +26,8 @@ export const socials = [
   { id: 'github', label: 'GitHub', href: links.github },
   { id: 'linkedin', label: 'LinkedIn', href: links.linkedin },
   { id: 'leetcode', label: 'LeetCode', href: links.leetcode },
+  { id: 'codeforces', label: 'Codeforces', href: links.codeforces },
+  { id: 'codechef', label: 'CodeChef', href: links.codechef },
 ];
 
 export const navigation = [

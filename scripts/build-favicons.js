@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { nameOutline } from '../src/data/nameOutline.js';
 
-const [{ d, height }] = nameOutline.mark;
+const { d, height } = nameOutline.mark;
 const BLUE = '#1a3fd6';
 
 /** `margin` is the free space left and right of the letters, `stretch` makes them taller for tiny sizes. */

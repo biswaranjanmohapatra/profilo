@@ -1,64 +1,47 @@
 import { nameOutline } from '../data/nameOutline.js';
+import { profile } from '../data/profile.js';
 
-/*
- * The name as outlines. Every line is drawn exactly as wide as the page allows, which is why the
- * page, the pre-rendered machine and the live scene can all agree on where each letter sits.
- * tall = most screens, wide = very wide windows, stack = phones.
+const { name, mark } = nameOutline;
+
+// every letter knows its place in the whole name: B is 0, the last A is 19
+const words = name.map((word, w) => ({
+  ...word,
+  letters: word.letters.map((letter, i) => ({ ...letter, order: name.slice(0, w).reduce((sum, { letters }) => sum + letters.length, 0) + i })),
+}));
+
+/**
+ * The name, three words fitted to one width. Each letter is a separate shape, so it can arrive on
+ * its own; the boxes have their final size from the first paint, so nothing moves around them.
+ * The motion is in hero.css: without scripts, or with reduced motion, the name is simply there.
  */
-const { tall, wide, stack, mark } = nameOutline;
-
-const lines = {
-  'tall-1': tall[0],
-  'tall-2': tall[1],
-  'wide-1': wide[0],
-  'wide-2': wide[1],
-  'stack-1': stack[0],
-  'stack-2': stack[1],
-};
-
-/** Put once in the page; everything else refers to these shapes. */
-export function LetteringDefs() {
+export function NameTitle() {
   return (
-    <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
-      <defs>
-        {Object.entries(lines).map(([id, line]) => (
-          <path key={id} id={`name-${id}`} d={line.d} />
-        ))}
-      </defs>
-    </svg>
+    <h1 className="name">
+      <span className="sr-only">{profile.name}</span>
+      {words.map((word) => (
+        <span key={word.text} className="name__word" style={{ aspectRatio: 1000 / word.height }} aria-hidden="true">
+          {word.letters.map(({ ch, x, width, d, order }) => (
+            <svg
+              key={order}
+              className="name__letter"
+              data-letter={ch}
+              viewBox={`0 0 ${width} ${word.height}`}
+              style={{ left: `${x / 10}%`, width: `${width / 10}%`, '--order': order }}
+              focusable="false"
+            >
+              <path d={d} />
+            </svg>
+          ))}
+        </span>
+      ))}
+    </h1>
   );
 }
-
-function Line({ id, className }) {
-  return (
-    <svg className={`letters letters--${id} ${className ?? ''}`} viewBox={`0 0 1000 ${lines[id].height}`} aria-hidden="true" focusable="false">
-      <use href={`#name-${id}`} />
-    </svg>
-  );
-}
-
-/** First name(s): behind the machine. */
-export const BackLetters = () => (
-  <>
-    <Line id="tall-1" />
-    <Line id="wide-1" />
-    <Line id="stack-1" />
-    <Line id="stack-2" />
-  </>
-);
-
-/** Surname: in front of the machine. */
-export const FrontLetters = () => (
-  <>
-    <Line id="tall-2" />
-    <Line id="wide-2" />
-  </>
-);
 
 export function Mark({ className }) {
   return (
-    <svg className={className} viewBox={`0 0 1000 ${mark[0].height}`} fill="currentColor" aria-hidden="true" focusable="false">
-      <path d={mark[0].d} />
+    <svg className={className} viewBox={`0 0 1000 ${mark.height}`} fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={mark.d} />
     </svg>
   );
 }

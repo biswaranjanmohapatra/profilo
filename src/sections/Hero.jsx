@@ -1,10 +1,10 @@
 import { lazy, Suspense, useRef, useState } from 'react';
-import { ArrowDown, Download, FileText, Pause, Play } from 'lucide-react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
 import BrandIcon from '../components/BrandIcon.jsx';
 import ErrorBoundary from '../components/ErrorBoundary.jsx';
-import { BackLetters, FrontLetters } from '../components/Lettering.jsx';
+import { NameTitle } from '../components/Lettering.jsx';
 import Roles from '../components/Roles.jsx';
-import { profile, resume, socials } from '../data/profile.js';
+import { profile, socials } from '../data/profile.js';
 import { useInView } from '../hooks/useInView.js';
 import { useLive3D } from '../hooks/useLive3D.js';
 import { useReducedMotion } from '../hooks/useMediaQuery.js';
@@ -25,29 +25,9 @@ export default function Hero() {
   return (
     <section ref={root} id="home" className="hero" data-tone="hero" data-nav="home" data-live={ready || undefined} aria-label="Introduction">
       <div className="hero__sheet">
-        <p className="hero__hello">{profile.greeting}</p>
-        <h1 className="sr-only">{profile.name}</h1>
-
-        {/* Back to front: first name, machine, what its display shows of the letters behind it, surname, nearest keys. */}
-        <div className="hero__art" aria-hidden="true">
-          <BackLetters />
-          <div className="hero__still" />
-          <div className="hero__display">
-            <div>
-              <BackLetters />
-            </div>
-          </div>
-          <div className="hero__surname">
-            <FrontLetters />
-          </div>
-          <div className="hero__still hero__still--front" />
-          {live && (
-            <ErrorBoundary onError={() => setReady(false)}>
-              <Suspense fallback={null}>
-                <Workstation host={root} running={running} visible={visible} onReady={() => setReady(true)} />
-              </Suspense>
-            </ErrorBoundary>
-          )}
+        <div className="hero__name">
+          <p className="hero__hello">{profile.greeting}</p>
+          <NameTitle />
         </div>
 
         <div className="hero__copy">
@@ -56,20 +36,23 @@ export default function Hero() {
             <a className="btn" href="#projects">
               View My Work
             </a>
-            {resume.published ? (
-              <a className="btn btn--line" href={resume.url} download={resume.downloadFilename}>
-                <Download aria-hidden="true" />
-                Download Resume
-              </a>
-            ) : (
-              <a className="btn btn--line" href="#resume">
-                <FileText aria-hidden="true" />
-                View Resume
-              </a>
-            )}
             <a className="btn btn--line" href="#contact">
               Contact Me
             </a>
+          </div>
+        </div>
+
+        {/* The machine has a space of its own that never touches the name. */}
+        <div className="hero__space" aria-hidden="true">
+          <div className="hero__machine">
+            <div className="hero__still" />
+            {live && (
+              <ErrorBoundary onError={() => setReady(false)}>
+                <Suspense fallback={null}>
+                  <Workstation host={root} running={running} visible={visible} onReady={() => setReady(true)} />
+                </Suspense>
+              </ErrorBoundary>
+            )}
           </div>
         </div>
 

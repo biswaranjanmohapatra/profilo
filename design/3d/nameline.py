@@ -15,11 +15,13 @@ def layout(text,f,track):
     for i,ch in enumerate(text):
         g=cm[ord(ch)]; bp=BoundsPen(gs); gs[g].draw(bp); out.append((ch,g,x,bp.bounds)); x+=hm[g][0]+track
     xs=[(x0+b[0],x0+b[2]) for _,_,x0,b in out if b]; return out,min(a for a,_ in xs),max(b for _,b in xs)
-def line(text,wd,track,width,y,cap=None):
+def line(text,wd,track,width,y,own=False):
+    '''own: every letter starts at its own left edge, for the parts that move on their own'''
     f=font(wd); out,a,b=layout(text,f,track); k=width/(b-a); gs=f.getGlyphSet(); caph=729*k; gl=[]
     for ch,g,x,bb in out:
         if not bb: continue
-        p=SVGPathPen(gs,ntos=lambda v:('%.1f'%v).rstrip('0').rstrip('.')); gs[g].draw(TransformPen(p,(k,0,0,-k,(x-a)*k,y+caph))); gl.append(dict(ch=ch,d=p.getCommands()))
+        p=SVGPathPen(gs,ntos=lambda v:('%.1f'%v).rstrip('0').rstrip('.')); x0=(x+bb[0]-a)*k; dx=-bb[0]*k if own else (x-a)*k
+        gs[g].draw(TransformPen(p,(k,0,0,-k,dx,y+caph))); gl.append(dict(ch=ch,x=round(x0,1),width=round((bb[2]-bb[0])*k,1),d=p.getCommands()))
     return gl,caph
 def fit(text,width,cap,track=-14):
     """find the width-axis value whose fitted line has the wanted cap height"""

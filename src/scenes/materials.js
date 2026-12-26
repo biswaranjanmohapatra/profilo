@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTexture } from '@react-three/drei';
-import { AlwaysStencilFunc, LinearFilter, LinearMipmapLinearFilter, MeshPhysicalMaterial, MeshStandardMaterial, ReplaceStencilOp, SRGBColorSpace } from 'three';
+import { LinearFilter, LinearMipmapLinearFilter, MeshPhysicalMaterial, MeshStandardMaterial, SRGBColorSpace } from 'three';
 import { KEY_CODES } from './keyboard.js';
 
 /*
@@ -140,11 +140,6 @@ export function useMachineMaterials({ press, lid = true, fade, roof } = {}) {
         material.polygonOffset = true;
         material.polygonOffsetFactor = -4;
         material.polygonOffsetUnits = -16;
-        // marks the visible part of the display, so lettering behind it can be drawn only there
-        material.stencilWrite = true;
-        material.stencilRef = 1;
-        material.stencilFunc = AlwaysStencilFunc;
-        material.stencilZPass = ReplaceStencilOp;
       }
       made.set(name, material);
       return material;

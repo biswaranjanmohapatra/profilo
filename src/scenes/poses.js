@@ -9,41 +9,21 @@ export const FOV = 26;
 export const rad = (deg) => (deg * Math.PI) / 180;
 export const cameraDistance = (view) => view[1] / 200 / Math.tan(rad(FOV / 2));
 
-export const WIDE = {
-  view: [1440, 900],
-  scale: 1.8,
-  pos: [2.55, -1.62, 2],
+export const HERO = {
+  view: [680, 720],
+  scale: 1.44,
+  pos: [-0.13, -1.2, 1.6],
   rot: [54, 19, -8],
   lid: 95,
-  letterZ: 5.2,
-  shadow: '/textures/shadow-wide.webp',
+  shadow: '/textures/shadow-hero.webp',
   keys: {
-    BracketLeft: { pos: [-0.693, 0.525, 8.6], rot: [74, -14, 14] },
-    BracketRight: { pos: [3.207, 0.65, 9.6], rot: [70, 16, -14] },
-    Semicolon: { pos: [-1.066, -1.011, 6], rot: [66, 20, -16] },
-    Comma: { pos: [0.996, -1.023, 9], rot: [76, -12, 10] },
-    Period: { pos: [3.192, 1.628, 7], rot: [74, 12, 8] },
-    Slash: { pos: [2.789, -0.998, 10.4], rot: [74, -16, -14] },
-    Equal: { pos: [1.787, 2.015, 6.4], rot: [68, 18, 12] },
-  },
-};
-
-export const PHONE = {
-  view: [390, 520],
-  scale: 1,
-  pos: [0.1, -0.99, 1.15],
-  rot: [55, 17, -9],
-  lid: 95,
-  letterZ: 2.95,
-  shadow: '/textures/shadow-phone.webp',
-  keys: {
-    BracketLeft: { pos: [-0.944, -0.378, 4.4], rot: [74, -14, 14] },
-    BracketRight: { pos: [0.958, -0.23, 4.8], rot: [72, 16, -14] },
-    Semicolon: { pos: [-0.901, -1.145, 3.4], rot: [68, 20, -16] },
-    Comma: { pos: [0.228, -1.068, 5], rot: [76, -12, 10] },
-    Period: { pos: [0.815, 0.49, 3.8], rot: [74, 12, 8] },
-    Slash: { pos: [0.789, -1.016, 5.6], rot: [74, -16, -14] },
-    Equal: { pos: [-0.161, 0.377, 3.4], rot: [70, 18, 12] },
+    BracketLeft: { pos: [-1.503, 0.315, 7.4], rot: [74, -14, 14] },
+    BracketRight: { pos: [1.338, -0.055, 8.4], rot: [70, 16, -14] },
+    Semicolon: { pos: [-1.935, -1.046, 5.4], rot: [66, 20, -16] },
+    Comma: { pos: [-0.861, -1.363, 8.6], rot: [76, -12, 10] },
+    Period: { pos: [1.612, 1.895, 6], rot: [74, 12, 8] },
+    Slash: { pos: [1.132, -1.189, 9.2], rot: [74, -16, -14] },
+    Equal: { pos: [-0.978, 2.16, 5], rot: [68, 18, 12] },
   },
 };
 

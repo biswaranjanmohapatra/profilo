@@ -96,8 +96,12 @@
 }
 
 @media (max-width: 30rem) {
-  .nav .nav__resume {
-    display: none;
+  .nav__tools {
+    gap: 0.25rem;
+  }
+
+  .nav__tools .btn {
+    padding-inline: 0.7rem;
   }
 }
 
@@ -199,118 +203,125 @@
 
 /* ===== hero ============================================================================= */
 :root {
-  --still-wide: url('/images/hero/desktop-dark.webp');
-  --still-phone: url('/images/hero/phone-dark.webp');
+  --machine: url('/images/hero/machine-dark.webp');
 }
 
 :root[data-theme='light'] {
-  --still-wide: url('/images/hero/desktop-light.webp');
-  --still-phone: url('/images/hero/phone-light.webp');
+  --machine: url('/images/hero/machine-light.webp');
 }
 
 /* a third of the size; the script in index.html preloads the same file */
 @supports (background-image: image-set(url('/a.avif') type('image/avif'))) {
   :root {
-    --still-wide: image-set(url('/images/hero/desktop-dark.avif') type('image/avif'), url('/images/hero/desktop-dark.webp') type('image/webp'));
-    --still-phone: image-set(url('/images/hero/phone-dark.avif') type('image/avif'), url('/images/hero/phone-dark.webp') type('image/webp'));
+    --machine: image-set(url('/images/hero/machine-dark.avif') type('image/avif'), url('/images/hero/machine-dark.webp') type('image/webp'));
   }
 
   :root[data-theme='light'] {
-    --still-wide: image-set(url('/images/hero/desktop-light.avif') type('image/avif'), url('/images/hero/desktop-light.webp') type('image/webp'));
-    --still-phone: image-set(url('/images/hero/phone-light.avif') type('image/avif'), url('/images/hero/phone-light.webp') type('image/webp'));
+    --machine: image-set(url('/images/hero/machine-light.avif') type('image/avif'), url('/images/hero/machine-light.webp') type('image/webp'));
   }
 }
 
 /*
- * The drawing is laid out in one coordinate system: --bw/--bh is the frame the machine was
- * rendered in, --bx/--by its corner. The masks, the lettering and the live camera all use it.
+ * Two separate spaces: the name with the words on the left, the machine on the right. The machine
+ * is drawn inside its own box and clipped there, so it cannot reach the letters at any size or at
+ * any moment of its movement. --name-h is the height of the three words for a width of 1.
  */
 .hero {
-  container: hero / size;
+  container: hero / inline-size;
   position: relative;
-  height: max(100svh, 38rem, 24vw + 18.5rem);
   overflow: clip;
 }
 
 .hero__sheet {
   --strip: 3.5rem;
-  --nw: calc(100cqw - 2 * var(--gutter));
-  --h1: calc(var(--nw) * 0.12075);
-  --h2: calc(var(--nw) * 0.1407);
-  --y1: calc(var(--nav-h) + 2.125rem);
-  --bw: min(100cqw, 160cqh);
-  --bh: calc(var(--bw) * 0.625);
-  --bx: calc(69.4cqw - var(--bw) * 0.694);
-  --by: calc(100cqh - var(--strip) - var(--bw) * 0.5861);
-  --still: var(--still-wide);
-  --still-front: url('/images/hero/desktop-front.webp');
-  --still-display: url('/images/hero/desktop-display.webp');
-  --edge: 1.6;
+  --name-h: 0.6905;
+  --words: 17rem;
+  --name-w: min(53.5cqw, (100svh - var(--nav-h) - var(--strip) - var(--words)) / var(--name-h));
+  display: grid;
+  grid-template: 'name space' auto 'copy space' 1fr 'strip strip' var(--strip) / var(--name-w) minmax(0, 1fr);
+  height: 100svh;
+  min-height: 40rem;
+  padding-top: var(--nav-h);
+}
+
+.hero__name {
+  grid-area: name;
+  margin-left: var(--gutter);
+}
+
+.hero__hello {
+  padding-left: 2px;
+  font-size: clamp(1.0625rem, 1.4cqw, 1.5rem);
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.name {
+  display: grid;
+  gap: calc(var(--name-w) * 0.024);
+  perspective: 50rem;
+}
+
+.name__word {
   position: relative;
+  display: block;
+}
+
+.name__letter {
+  position: absolute;
+  top: 0;
   height: 100%;
-}
-
-.hero__art {
-  position: absolute;
-  inset: 0 0 var(--strip);
-  overflow: clip;
-  user-select: none;
-}
-
-.letters {
-  position: absolute;
-  left: var(--gutter);
-  width: var(--nw);
-  height: auto;
   fill: currentColor;
   overflow: visible;
 }
 
-.letters--tall-1 {
-  top: var(--y1);
+.hero__copy {
+  grid-area: copy;
+  display: grid;
+  align-content: center;
+  gap: 1.375rem;
+  margin-left: var(--gutter);
+  padding: 0.75rem 0 0.75rem 2px;
 }
 
-.letters--tall-2 {
-  bottom: 1.25rem;
+.hero__intro {
+  max-width: 35em;
+  font-size: clamp(1.0625rem, 1.45cqw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.45;
 }
 
-.letters--wide-1,
-.letters--wide-2,
-.letters--stack-1,
-.letters--stack-2 {
-  display: none;
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.hero__space {
+  container: space / size;
+  grid-area: space;
+  position: relative;
+  margin-left: calc(var(--gutter) + 1cqw);
+  overflow: clip;
+  user-select: none;
+}
+
+/* the frame the machine was rendered in, as large as its space allows */
+.hero__machine {
+  --mw: min(100cqw, 100cqh * 680 / 720);
+  position: absolute;
+  inset: 0;
 }
 
 .hero__still {
   position: absolute;
-  left: var(--bx);
-  top: var(--by);
-  width: var(--bw);
-  height: var(--bh);
-  background: var(--still) 0 0 / 100% 100% no-repeat;
-}
-
-.hero__still--front {
-  background-image: var(--still-front);
-}
-
-.hero__display {
-  position: absolute;
-  inset: 0;
-  mask: var(--still-display) var(--bx) var(--by) / var(--bw) var(--bh) no-repeat;
-}
-
-.hero__display > div,
-.hero__surname {
-  position: absolute;
-  inset: 0;
-}
-
-.hero__display .letters {
-  fill: #2f59ff;
-  fill-opacity: 0.66;
-  stroke: #dfe6ff;
-  stroke-width: var(--edge);
+  left: calc(50cqw - var(--mw) / 2);
+  top: calc(50cqh - var(--mw) * 720 / 680 / 2);
+  width: var(--mw);
+  aspect-ratio: 680 / 720;
+  background:
+    var(--machine) 0 0 / 100% 100% no-repeat,
+    url('/textures/shadow-hero.webp') 0 0 / 100% 100% no-repeat;
 }
 
 .hero__canvas {
@@ -324,117 +335,36 @@
   opacity: 1;
 }
 
-.hero[data-live] .hero__still,
-.hero[data-live] .hero__display,
-.hero[data-live] .hero__surname {
+.hero[data-live] .hero__still {
   visibility: hidden;
   transition: visibility 0s 0.35s;
 }
 
-.hero__hello {
-  position: absolute;
-  z-index: 2;
-  left: calc(var(--gutter) + 2px);
-  top: calc(var(--nav-h) - 0.1rem);
-  font-size: clamp(1.0625rem, 1.4cqw, 1.5rem);
-  font-weight: 550;
-  line-height: 1.5;
-}
+/* low windows, such as a small laptop with its browser bars: text and buttons share one row */
+@media (min-aspect-ratio: 1/1) and (max-height: 50rem) {
+  .hero__sheet {
+    --words: 10.5rem;
+    min-height: 34rem;
+  }
 
-.hero__copy {
-  position: absolute;
-  z-index: 2;
-  left: calc(var(--gutter) + 2px);
-  top: calc(var(--y1) + var(--h1));
-  bottom: calc(var(--strip) + 1.25rem + var(--h2));
-  display: grid;
-  align-content: center;
-  gap: 1.5rem;
-  width: clamp(18rem, 34cqw, 36rem);
-}
-
-.hero__intro {
-  font-size: clamp(1rem, 1.25cqw, 1.375rem);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-}
-
-.hero__actions .btn--line {
-  background-color: color-mix(in srgb, var(--bg) 72%, transparent);
-}
-
-@container hero (min-width: 66rem) {
   .hero__copy {
-    width: 40cqw;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
   }
 
   .hero__actions {
-    flex-wrap: nowrap;
-  }
-
-  /* stops short of the floating key */
-  .hero__intro {
-    max-width: 35.5cqw;
-  }
-}
-
-@container hero (min-width: 78rem) {
-  .hero__copy {
-    width: clamp(18rem, 28.6cqw, 36rem);
+    flex-direction: column;
   }
 
   .hero__intro {
-    max-width: none;
-  }
-}
-
-/* Wide or low windows, such as a small laptop with its browser bars: lower letters and longer
-   lines, so the text never runs into the name. */
-@container hero (min-aspect-ratio: 205/100) or ((min-aspect-ratio: 185/100) and (max-height: 52rem)) or ((min-aspect-ratio: 176/100) and (max-height: 45.5rem)) {
-  .hero__sheet {
-    --h1: calc(var(--nw) * 0.09341);
-    --h2: calc(var(--nw) * 0.1076);
-  }
-
-  .letters--tall-1,
-  .letters--tall-2 {
-    display: none;
-  }
-
-  .letters--wide-1,
-  .letters--wide-2 {
-    display: block;
-  }
-
-  .letters--wide-1 {
-    top: var(--y1);
-  }
-
-  .letters--wide-2 {
-    bottom: 1.25rem;
-  }
-
-  .hero__copy {
-    width: 41cqw;
-    gap: 1.125rem;
-  }
-
-  .hero__intro {
-    max-width: none;
+    font-size: clamp(1rem, 1.25cqw, 1.25rem);
   }
 }
 
 /* ----- title block: the strip every engineering sheet carries --------------------------- */
 .tblock {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 0;
+  grid-area: strip;
   display: flex;
   height: var(--strip);
   background: var(--bg);
@@ -509,15 +439,33 @@
   translate: 0 -110%;
 }
 
+/*
+ * The opening, about two and a half seconds: twenty letters one after the other, then the words,
+ * the buttons and the machine, each starting before the last has finished. It is CSS on purpose:
+ * it starts with the first paint, runs once per visit, and cannot leave the name hidden.
+ */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__still,
-  .hero__display {
-    animation: rise 0.8s var(--ease-out-quint) backwards;
+  .name__letter {
+    transform-origin: 50% 100%;
+    animation: letter-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(0.1s + var(--order) * 0.07s);
   }
 
-  /* the letters inside the display stay put while the machine arrives */
-  .hero__display > div {
-    animation: rise-back 0.8s var(--ease-out-quint) backwards;
+  .hero__intro,
+  .hero__actions > * {
+    animation: words-in 0.5s var(--ease-out-quint) 1.3s backwards;
+  }
+
+  .hero__actions > * {
+    animation-delay: 1.45s;
+  }
+
+  .hero__actions > :last-child {
+    animation-delay: 1.53s;
+  }
+
+  .hero__machine {
+    animation: machine-in 1s var(--ease-out-quint) 1.5s backwards;
   }
 
   .tblock__scroll svg {
@@ -531,27 +479,31 @@
   }
 }
 
-@keyframes rise {
+@keyframes letter-in {
   from {
-    translate: 0 9rem;
+    transform: translateY(55%) rotateX(-65deg);
+    opacity: 0;
+    filter: blur(4px);
   }
 }
 
-@keyframes rise-back {
+@keyframes words-in {
   from {
-    translate: 0 -9rem;
+    transform: translateY(1.1rem);
+    opacity: 0;
+  }
+}
+
+@keyframes machine-in {
+  from {
+    transform: translateY(16%) scale(0.92);
+    opacity: 0;
   }
 }
 
 @keyframes nudge {
   50% {
     translate: 0 0.3rem;
-  }
-}
-
-@media (max-width: 65.99rem) {
-  .hero {
-    min-height: 47rem;
   }
 }
 
@@ -569,130 +521,63 @@
   }
 }
 
-/* ----- portrait tablets: the machine fills the width, words go underneath ---------------- */
-@media (min-width: 37.5rem) and (max-aspect-ratio: 1/1) {
-  .hero {
-    container-type: inline-size;
-    height: auto;
-    min-height: 0;
-  }
-
-  .hero__sheet {
-    --bw: 178cqw;
-    --bx: calc(50cqw - var(--bw) * 0.694);
-    --by: calc(var(--y1) + 0.6rem - var(--bh) * 0.0956);
-    --edge: 2.6;
-    display: grid;
-    grid-template-rows: minmax(calc(var(--by) + var(--bh) * 0.86), 1fr) auto auto;
-    height: auto;
-    min-height: 100svh;
-  }
-
-  .hero__art {
-    position: relative;
-    inset: auto;
-  }
-
-  .hero__copy {
-    position: relative;
-    inset: auto;
-    display: flex;
-    align-items: start;
-    gap: 2.5rem;
-    width: auto;
-    padding: 1.75rem var(--gutter);
-    border-top: 1.5px solid var(--rule);
-  }
-
-  .hero__intro {
-    flex: 1;
-    font-size: 1.125rem;
-  }
-
-  .hero__actions {
-    flex-direction: column;
-    width: 14rem;
-  }
-
-  .tblock {
-    position: relative;
-    inset: auto;
+@media (min-width: 37.5rem) and (max-width: 57.99rem) {
+  .tblock__scroll {
+    display: none;
   }
 }
 
-/* ----- phones: composed for the narrow sheet, buttons straight under the name ------------ */
+/* ----- portrait tablets: the name takes the full width, words and machine share the rest --- */
+@media (min-width: 37.5rem) and (max-aspect-ratio: 1/1) {
+  .hero__sheet {
+    --name-w: calc(100cqw - 2 * var(--gutter));
+    grid-template: 'name name' auto 'copy space' minmax(23rem, 1fr) 'strip strip' var(--strip) / 21rem minmax(0, 1fr);
+    height: auto;
+    min-height: min(100svh, 80rem);
+  }
+
+  .hero__name {
+    margin-right: var(--gutter);
+  }
+
+  .hero__intro {
+    font-size: 1.25rem;
+  }
+
+  .hero__space {
+    margin-left: 1.5rem;
+  }
+}
+
+/* ----- phones: name, words, buttons, then the machine underneath ------------------------- */
 @media (max-width: 37.49rem) {
   :root {
     --nav-h: 3.5rem;
   }
 
-  .hero {
-    container-type: inline-size;
+  .hero__sheet {
+    --name-w: calc(100cqw - 2 * var(--gutter));
+    grid-template: 'name' auto 'copy' auto 'space' calc(94cqw * 720 / 680) 'strip' auto / minmax(0, 1fr);
     height: auto;
     min-height: 0;
   }
 
-  .hero__sheet {
-    --u: calc(100cqw / 390);
-    --bw: 100cqw;
-    --bh: calc(var(--u) * 520);
-    --bx: 0px;
-    --by: 0px;
-    --still: var(--still-phone);
-    --still-front: url('/images/hero/phone-front.webp');
-    --still-display: url('/images/hero/phone-display.webp');
-    --edge: 3.9;
-    height: auto;
-  }
-
-  .hero__art {
-    position: relative;
-    inset: auto;
-    height: var(--bh);
+  .hero__name {
+    margin-right: var(--gutter);
   }
 
   .hero__hello {
-    top: calc(var(--u) * 58);
+    padding-block: 0.4rem 0.3rem;
     font-size: 1.125rem;
   }
 
-  .letters--tall-1 {
-    display: none;
-  }
-
-  .letters--stack-1,
-  .letters--stack-2 {
-    display: block;
-  }
-
-  .letters--stack-1 {
-    top: calc(var(--u) * 94);
-  }
-
-  .letters--stack-2 {
-    top: calc(var(--u) * 103 + var(--nw) * 0.2701);
-  }
-
-  .letters--tall-2 {
-    bottom: calc(var(--u) * 14);
-  }
-
-  .hero__display .letters {
-    fill-opacity: 0.8;
-  }
-
   .hero__copy {
-    position: relative;
-    inset: auto;
-    width: auto;
-    gap: 1.25rem;
-    padding: 1rem var(--gutter) 1.75rem;
-    background: var(--bg);
-    border-top: 1.5px solid var(--rule);
+    margin-right: var(--gutter);
+    padding-block: 1.25rem 0;
+    gap: 1.125rem;
   }
 
   .hero__actions {
-    order: -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
@@ -701,17 +586,15 @@
     padding-inline: 0.5rem;
   }
 
-  .hero__actions .btn:first-child {
-    grid-column: 1 / -1;
+  .hero__intro {
+    font-size: 1.125rem;
   }
 
-  .hero__intro {
-    font-size: 1.0625rem;
+  .hero__space {
+    margin-inline: 3cqw;
   }
 
   .tblock {
-    position: relative;
-    inset: auto;
     display: grid;
     grid-template-columns: auto 1fr;
     height: auto;

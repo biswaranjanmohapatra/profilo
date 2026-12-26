@@ -1,5 +1,4 @@
 import Footer from './components/Footer.jsx';
-import { LetteringDefs } from './components/Lettering.jsx';
 import Navigation from './components/Navigation.jsx';
 import About from './sections/About.jsx';
 import Certificates from './sections/Certificates.jsx';
@@ -20,7 +19,6 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <LetteringDefs />
       <Navigation />
       <main id="main" tabIndex={-1}>
         <Hero />

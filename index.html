@@ -33,7 +33,7 @@
     <link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <script>
-      // Runs before the first paint: picks the theme and fetches only the hero picture this screen needs.
+      // Runs before the first paint: picks the theme and fetches only the hero picture this theme needs.
       (function () {
         var root = document.documentElement;
         var theme = 'dark'; // the default for everyone, until the visitor chooses the light one
@@ -42,14 +42,13 @@
         } catch (e) {}
         root.dataset.theme = theme;
         root.classList.add('js');
-        var phone = matchMedia('(max-width: 599px)').matches;
         var type = CSS.supports('background-image', "image-set(url('/a.avif') type('image/avif'))") ? 'avif' : 'webp';
         var link = document.createElement('link');
         link.rel = 'preload';
         link.as = 'image';
         link.type = 'image/' + type;
         link.fetchPriority = 'high';
-        link.href = '/images/hero/' + (phone ? 'phone' : 'desktop') + '-' + theme + '.' + type;
+        link.href = '/images/hero/machine-' + theme + '.' + type;
         document.head.appendChild(link);
       })();
     </script>

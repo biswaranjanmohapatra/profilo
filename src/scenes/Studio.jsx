@@ -23,8 +23,8 @@ export const STUDIOS = {
       { at: [-8, -1, 1], size: [1.5, 8], power: 18.6, color: '#cce0ff' },
     ],
     area: [
-      { at: [-9.55, 10.62, 11], size: [5.5, 4.5], power: 20, color: '#ffffff' },
-      { at: [-3.5, -6.4, 8], size: [12, 3], power: 4.6, color: '#e0ebff' },
+      { at: [-6.87, 10.2, 11.4], size: [5.5, 4.5], power: 20, color: '#ffffff' },
+      { at: [-0.87, -6.8, 8.4], size: [12, 3], power: 4.6, color: '#e0ebff' },
     ],
     sun: 0.9,
   },

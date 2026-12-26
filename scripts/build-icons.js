@@ -28,6 +28,8 @@ const wanted = {
   vite: 'siVite',
   vercel: 'siVercel',
   leetcode: 'siLeetcode',
+  codeforces: 'siCodeforces',
+  codechef: 'siCodechef',
   credly: 'siCredly',
 };
 

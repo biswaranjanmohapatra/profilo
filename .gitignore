@@ -12,3 +12,4 @@ coverage
 design/3d/out
 design/3d/.venv
 __pycache__
+design/figma/out
