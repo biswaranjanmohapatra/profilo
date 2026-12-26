@@ -196,8 +196,10 @@ export default function Coding() {
   const platforms = useCoding(near);
   const { leetcode, codeforces, codechef, github } = platforms;
 
+  // set up when the section comes near: measuring four hundred parts would hold up the first screen
   useGSAP(
     () => {
+      if (!near) return undefined;
       const mm = gsap.matchMedia();
       // the chips are set into the board one after the other
       mm.add(MOTION_WIDE, () => {
@@ -212,7 +214,7 @@ export default function Coding() {
       });
       return () => mm.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [near] },
   );
 
   const contestsEntered = leetcode.data.contest.attended + codeforces.data.contests.length + codechef.data.contests.length + codechef.data.challenges.length;

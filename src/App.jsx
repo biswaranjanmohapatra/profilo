@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Footer from './components/Footer.jsx';
 import Navigation from './components/Navigation.jsx';
 import About from './sections/About.jsx';
@@ -12,6 +13,12 @@ import Projects from './sections/Projects.jsx';
 import Resume from './sections/Resume.jsx';
 import Skills from './sections/Skills.jsx';
 
+/*
+ * The HTML of every section is in the page from the start. With a boundary of its own, each one also
+ * comes to life on its own, so the browser can answer a tap in between instead of after all of them.
+ */
+const below = [About, Skills, Projects, MoreProjects, Coding, Education, Certificates, Learning, Resume, Contact];
+
 export default function App() {
   return (
     <>
@@ -21,16 +28,11 @@ export default function App() {
       <Navigation />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <MoreProjects />
-        <Coding />
-        <Education />
-        <Certificates />
-        <Learning />
-        <Resume />
-        <Contact />
+        {below.map((Section, i) => (
+          <Suspense key={i}>
+            <Section />
+          </Suspense>
+        ))}
       </main>
       <Footer />
     </>

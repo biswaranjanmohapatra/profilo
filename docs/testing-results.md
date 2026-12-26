@@ -31,14 +31,16 @@
 
 | | Phone | Desktop | Aim |
 | --- | --- | --- | --- |
-| Performance | 95 | 100 | 90 |
+| Performance | 94 | 100 | 90 |
 | Accessibility | 100 | 100 | 95 |
 | Best practices | 100 | 100 | 90 |
 | SEO | 100 | 100 | 95 |
-| Largest Contentful Paint | 0.97 s | 0.27 s | under 2.5 s |
+| Largest Contentful Paint | 0.90 s | 0.27 s | under 2.5 s |
 | Cumulative Layout Shift | 0 | 0 | under 0.1 |
-| Total Blocking Time | 262 ms | 13 ms | |
+| Total Blocking Time | 278 ms | 13 ms | |
 | Transferred | 494 KB | 494 KB | |
+
+The previous version scored 88 to 89 on a phone on the same machine and day. Two changes made the difference: the coding section sets up its animations only when it comes near, and every section starts on its own instead of all in one long task.
 
 Interaction to Next Paint needs real visitors, so Lighthouse does not report it. It was not measured.
 
